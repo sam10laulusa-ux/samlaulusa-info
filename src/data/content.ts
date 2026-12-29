@@ -9,6 +9,8 @@ export const person = {
   ],
 };
 
+export const makaiaFounded = "May 2026";
+
 export const shortBio =
   "Sam Laulusa owns Makaia Sportswear, where he designs and supplies uniforms for schools and clubs. He lives in Stafford, Virginia, and leads marketing and design for Utah Rugby League as a member of its board.";
 
@@ -26,7 +28,7 @@ export const experience: Experience[] = [
   {
     org: "Makaia Sportswear",
     role: "Founder and Owner",
-    dates: "Aug 2025 – present",
+    dates: `${makaiaFounded} – present`,
     summary:
       "I design and supply uniforms for schools and clubs, working with coaches to develop each team’s look. I built Makaia’s online stores so families can order gear directly.",
     detail:
@@ -40,7 +42,7 @@ export const experience: Experience[] = [
     summary:
       "I lead design and marketing for the league and manage social media for both the league and the Lehi Raiders. I designed the league shield and three club badges.",
     detail:
-      "Planning around match day I photograph events and use the match schedule to plan coverage. My work also includes player recruitment campaigns and presentations for potential sponsors.",
+      "I photograph league events and plan social media coverage around the match schedule. My work also includes player recruitment campaigns and presentations for potential sponsors.",
     project: {
       path: "/portfolio/utah-rugby-league",
       label: "League and club logos",
@@ -49,7 +51,7 @@ export const experience: Experience[] = [
   {
     org: "Community Solutions & Sales (An Associa Company)",
     role: "Community Association Manager",
-    dates: "Past role · started Dec 2025",
+    dates: "Dec 2025 – Oct 2026",
     location: "Draper, UT",
     summary:
       "I managed about ten homeowners’ and condominium associations in Utah, preparing budgets and leading board meetings. I coordinated repairs with contractors and kept residents informed.",
@@ -285,7 +287,7 @@ export const projects: Project[] = [
 export const contactReasons = [
   "Team uniforms or apparel",
   "Design or photography",
-  "Software or AI project",
+  "Technology project",
   "Job opportunity",
   "Partnership",
   "Something else",

@@ -22,11 +22,10 @@ Four uniform mockups came from the public Makaia design portfolio. Each WebP mat
 
 ## Content still needed
 1. Confirm Ensign degree completion, award date, certificate names/dates and Excel certification. Until then only communications studies at Ensign are shown.
-2. Supply the community association role's end date; it is labeled as a past role without inventing one.
-3. Supply approved, redacted CRM screenshots and verify the current Gmail sync activation state. No private CRM records were copied into this repository.
-4. Supply product-development examples with labels identifying AI concept, original design, or manufactured product. Supply an outreach workflow example and measured results before turning those areas into additional completed case studies.
-5. Optional additions include finished product photos and an approved online store screenshot.
-6. Confirm inbox delivery from the retained FormSubmit setup. Client validation was tested without sending an unsolicited email. Provider activation and actual receipt are not verified.
+2. Supply approved, redacted CRM screenshots and verify the current Gmail sync activation state. No private CRM records were copied into this repository.
+3. Supply product-development examples with labels identifying AI concept, original design, or manufactured product. Supply an outreach workflow example and measured results before turning those areas into additional completed case studies.
+4. Optional additions include finished product photos and an approved online store screenshot.
+5. Confirm inbox delivery from the retained FormSubmit setup. Client validation was tested without sending an unsolicited email. Provider activation and actual receipt are not verified.
 
 ## Evidence and limits
 CRM claims were checked against the private repository README and release status (November 22, 2026) plus the Cloudflare domain configuration. The CRM is deployed privately; no email-sending capability is claimed. Background Gmail sync activation is not claimed. Commerce claims were checked against its repository README and live Cloudflare Pages configuration. No customer data, exact business counts, revenue, time-saving metrics, testimonials, or OpenAI affiliation claims were added.

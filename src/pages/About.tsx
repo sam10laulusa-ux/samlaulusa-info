@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { football, footballPath } from "@/data/ai";
-import { person, shortBio } from "@/data/content";
+import { makaiaFounded, person, shortBio } from "@/data/content";
 
 export default function About() {
   return (
@@ -21,8 +21,8 @@ export default function About() {
             <p>
               I’m based in {person.location}, where most of my time goes into
               growing <Link to="/business">Makaia Sportswear</Link>. I started
-              the business in 2025 to design and supply uniforms for schools and
-              clubs.
+              the business in {makaiaFounded} to design and supply uniforms for
+              schools and clubs.
             </p>
             <p>
               Rugby is a big part of my design work. I serve on the board of{" "}
@@ -45,12 +45,15 @@ export default function About() {
               and maintain tools of their own.
             </p>
             <p>
-              Outside work, I take my camera along on{" "}
-              <Link to="/photography">family outings</Link> and spend time
-              digging into football stats. I started{" "}
+              Football gives me a different reason to write software. I started{" "}
               <Link to={footballPath}>{football.title}</Link> because I wanted
-              to choose which stats to compare and see where each player landed
-              on the chart.
+              to pick the stats that go on each axis of a chart and see where
+              each player lands.
+            </p>
+            <p>
+              I’m starting a few small programming projects of my own to explore
+              electronics and cybersecurity. Away from the screen, I take my
+              camera along on <Link to="/photography">family outings</Link>.
             </p>
           </div>
           <details className="mt-10 border-y border-border py-5">

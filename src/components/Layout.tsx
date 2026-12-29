@@ -4,7 +4,7 @@ import { person } from "@/data/content";
 const nav = [
   ["/portfolio", "Work"],
   ["/business", "Business"],
-  ["/ai-technology", "AI & Technology"],
+  ["/ai-technology", "Technology"],
   ["/design", "Design"],
   ["/photography", "Photography"],
   ["/about", "About"],

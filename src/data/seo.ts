@@ -1,4 +1,4 @@
-import { projects, shortBio } from "./content";
+import { makaiaFounded, projects, shortBio } from "./content";
 import { aiProjects, football } from "./ai";
 
 type Metadata = { title: string; description: string };
@@ -8,13 +8,12 @@ const pages: Record<string, Metadata> = {
     description: `Sam Laulusa designs and supplies uniforms through Makaia Sportswear. Explore how he uses AI in his business and try ${football.title}, his football stats project.`,
   },
   "/ai-technology": {
-    title: "Building software with AI",
-    description: `How Sam uses AI to build tools for his sportswear business and explore NFL and college football stats in ${football.title}.`,
+    title: "Technology projects",
+    description: `Sam’s work with AI and programming includes tools for Makaia and ${football.title}. He’s also exploring electronics and cybersecurity through personal projects.`,
   },
   "/business": {
     title: "Running Makaia Sportswear",
-    description:
-      "Sam founded Makaia Sportswear in 2025 to design and supply uniforms for schools and clubs. See how he works with coaches on designs and team orders.",
+    description: `Sam founded Makaia Sportswear in ${makaiaFounded} to design and supply uniforms for schools and clubs. See how he works with coaches on designs and team orders.`,
   },
   "/design": {
     title: "Sports design",

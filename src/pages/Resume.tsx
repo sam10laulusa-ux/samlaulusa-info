@@ -59,9 +59,14 @@ export function ResumeContent() {
 
       <section className="mt-10 break-inside-avoid print:mt-4">
         <h2 className="border-b border-current pb-2 text-2xl print:text-lg">
-          Software
+          Software and interests
         </h2>
         <p className="mt-3 print:mt-1">{software.join(", ")}</p>
+        <p className="mt-2 print:mt-1">
+          <strong className="font-medium">Technical interests</strong>
+          {" · "}Electronics, programming, cybersecurity and practical uses of
+          AI
+        </p>
       </section>
     </article>
   );

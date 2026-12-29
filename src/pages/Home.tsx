@@ -26,10 +26,12 @@ export default function Home() {
               where I lead marketing and design.
             </p>
             <p>
-              What drew me to AI was the chance to build the software I needed
-              to run my own business. I used it to create Makaia’s{" "}
-              <Link to="/ai-technology/makaia-commerce">team stores</Link> so a
-              coach can share one link and let families order their own gear.
+              What drew me to AI was the chance to build tools for my business,
+              like the{" "}
+              <Link to="/ai-technology/makaia-commerce">team stores</Link> where
+              families order gear directly. Outside work, I’m starting small
+              personal projects to explore electronics, programming and
+              cybersecurity.
             </p>
           </div>
           <div className="hero-actions">

@@ -60,6 +60,33 @@ for (const page of pages) {
     images++;
   }
 }
+for (const route of ["experience", "resume", "resume/print"]) {
+  const html = readFileSync(`dist/${route}/index.html`, "utf8");
+  assert.match(html, /May 2026 – present/, route);
+  assert.match(html, /Dec 2025 – Oct 2026/, route);
+  assert.doesNotMatch(html, /Past role · started|Aug 2025 – present/, route);
+}
+for (const route of ["business", "about"]) {
+  const html = readFileSync(`dist/${route}/index.html`, "utf8");
+  assert.match(html, /<main[\s\S]*?May 2026[\s\S]*?<\/main>/, route);
+  if (route === "business") {
+    assert.match(html, /<meta name="description" content="[^"]+May 2026/);
+  }
+}
+for (const root of [
+  "dist",
+  "dist/ai-technology",
+  "dist/about",
+  "dist/resume",
+  "dist/resume/print",
+]) {
+  const html = readFileSync(`${root}/index.html`, "utf8");
+  const main = html.match(/<main[^>]*>([\s\S]*?)<\/main>/)[1];
+  for (const interest of [/electronics/i, /programming/i, /cybersecurity/i]) {
+    assert.match(main, interest, root);
+  }
+}
+
 const photos = readFileSync("dist/photography/index.html", "utf8");
 assert.equal((photos.match(/class="photo-item"/g) || []).length, 19);
 assert.equal((photos.match(/View photograph:/g) || []).length, 19);

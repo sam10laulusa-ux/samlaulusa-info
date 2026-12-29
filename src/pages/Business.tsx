@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { ArrowUpRight } from "lucide-react";
-import { uniforms } from "@/data/content";
+import { makaiaFounded, uniforms } from "@/data/content";
 
 export default function Business() {
   const kit = uniforms[1];
@@ -11,8 +11,8 @@ export default function Business() {
           <p className="eyebrow">My business</p>
           <h1>Makaia Sportswear</h1>
           <p>
-            I founded Makaia in 2025. I design and supply uniforms for schools
-            and clubs, from youth rugby kits to volleyball jerseys.
+            I founded Makaia in {makaiaFounded}. I design and supply uniforms
+            for schools and clubs, from youth rugby kits to volleyball jerseys.
           </p>
           <a
             className="solid-link"

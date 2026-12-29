@@ -13,7 +13,7 @@ export function AICaseStudy() {
     <article className="container-x page-shell">
       <Link className="back-link" to="/ai-technology">
         <ArrowLeft size={16} />
-        AI &amp; Technology
+        Technology
       </Link>
       <header className="page-intro">
         <h1>{project.title}</h1>
@@ -63,18 +63,18 @@ export default function Technology() {
   return (
     <section className="container-x page-shell">
       <header className="page-intro">
-        <h1>Building software with AI</h1>
+        <h1>Technology projects</h1>
         <p>
-          I’m interested in how small business owners can build and maintain
-          their own software. When a coach calls, I want to see our last
-          conversation and any follow-ups I’ve promised. I can describe that
-          screen to Codex, an AI coding assistant, then test it against the way
-          I actually work at Makaia.
+          My interest in programming has taken me from building tools for Makaia
+          to charting football stats in First and Data. I’m also starting a few
+          small personal projects in electronics and cybersecurity.
         </p>
         <p className="mt-4">
-          I’ve taken that approach beyond Makaia, too. First and Data gives me a
-          way to explore the questions I have as a football fan, like how much
-          of a quarterback’s passing yardage comes after the catch.
+          I’m interested in how small business owners can use AI to build
+          software they can maintain themselves. When I built Makaia’s customer
+          tracker, I told Codex, an AI coding assistant, what I needed to see
+          when a coach called. Then I tested how easily I could find our last
+          conversation and check what I’d promised to do next.
         </p>
       </header>
       <div className="project-rows">
