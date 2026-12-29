@@ -3,9 +3,9 @@
 The original revamp was published November 24, 2026. The follow-up copy and usability audit started from commit `3761894`.
 
 ## Portfolio audit
-The previous homepage led with broad claims. It now says what Sam does, links directly to Makaia and Gridiron, and shows the projects below the introduction. The project pages use examples in place of numbered steps. The Work page filters the full portfolio, including software, and works with Cloudflare’s trailing slashes.
+The previous homepage led with broad claims. It now says what Sam does, links directly to Makaia and First and Data, and shows the projects below the introduction. The project pages use examples in place of numbered steps. The Work page filters the full portfolio, including software, and works with Cloudflare’s trailing slashes.
 
-Gridiron uses the fictional Port Haven game from the app’s demo fixtures. Its 20 attempts include 13 completions for 179 yards. The interactive chart uses those plays locally in the browser. The full app and production database stay private.
+First and Data uses the fictional Port Haven game from the app’s demo fixtures. Its 20 attempts include 13 completions for 179 yards. The interactive chart uses those plays locally in the browser. The full app and production database stay private.
 
 Four uniform mockups came from the public Makaia design portfolio. Each WebP matched its public source byte for byte. Treat these as design previews. The gallery retains all 19 original photos and has distinct captions throughout.
 

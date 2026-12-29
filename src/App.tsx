@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { footballPath } from "./data/ai";
 import { pageMeta, canonicalUrl } from "./data/seo";
 import { Routes, Route, Navigate, useParams, useLocation } from "react-router";
 import Layout from "./components/Layout";
@@ -22,7 +23,7 @@ function LegacyWork() {
 }
 
 export default function App() {
-  const { pathname: rawPath, hash } = useLocation();
+  const { pathname: rawPath, hash, search } = useLocation();
   const pathname = rawPath.replace(/\/+$/, "") || "/";
   useEffect(() => {
     if (hash === "#work" && pathname === "/") {
@@ -74,6 +75,12 @@ export default function App() {
         <Route path="/business" element={<Business />} />
         <Route path="/design" element={<Work />} />
         <Route path="/ai-technology" element={<Technology />} />
+        <Route
+          path="/ai-technology/gridiron"
+          element={
+            <Navigate replace to={{ pathname: footballPath, search, hash }} />
+          }
+        />
         <Route path="/ai-technology/:slug" element={<AICaseStudy />} />
         <Route path="/resume" element={<Resume />} />
         <Route path="/journal" element={<Journal />} />

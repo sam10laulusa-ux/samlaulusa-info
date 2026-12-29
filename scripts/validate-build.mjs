@@ -13,6 +13,7 @@ let links = 0,
   images = 0;
 for (const page of pages) {
   const html = readFileSync(page, "utf8");
+  assert.doesNotMatch(html, /gridiron/i, page);
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1, `${page}: single H1`);
   assert.match(html, /<link rel="canonical" href="https:\/\/samlaulusa.info/);
   const route = page.slice("dist".length, -"index.html".length);
@@ -85,14 +86,24 @@ for (const root of [
 ]) {
   assert.match(
     readFileSync(root + "/index.html", "utf8"),
-    /href="\/ai-technology\/gridiron"/,
+    /href="\/ai-technology\/first-and-data"/,
   );
 }
-const gridiron = readFileSync("dist/ai-technology/gridiron/index.html", "utf8");
-assert.match(gridiron, /Fictional game/);
-assert.equal((gridiron.match(/class="pass-target"/g) || []).length, 20);
+const footballDemo = readFileSync(
+  "dist/ai-technology/first-and-data/index.html",
+  "utf8",
+);
+assert.match(footballDemo, /<h1>First and Data/);
+assert.match(footballDemo, /<meta property="og:title" content="First and Data/);
+assert.match(footballDemo, /Fictional game/);
+assert.doesNotMatch(sitemap, /gridiron/i);
+const redirects = readFileSync("dist/_redirects", "utf8").split(/\r?\n/);
+for (const oldPath of ["/ai-technology/gridiron", "/ai-technology/gridiron/"]) {
+  assert(redirects.includes(`${oldPath} /ai-technology/first-and-data/ 301`));
+}
+assert.equal((footballDemo.match(/class="pass-target"/g) || []).length, 20);
 assert.match(
-  gridiron.replaceAll("<!-- -->", ""),
+  footballDemo.replaceAll("<!-- -->", ""),
   /13 of 20 passes for 179 yards/,
 );
 const mainText = readFileSync("dist/index.html", "utf8")
@@ -104,7 +115,7 @@ const mainText = readFileSync("dist/index.html", "utf8")
   .split(/\s+/);
 assert(mainText.length < 150, "Keep homepage copy brief");
 console.log(
-  `PASS: ${mainText.length} words in the homepage body, distinct metadata for every page, Gridiron demo and project links verified.`,
+  `PASS: ${mainText.length} words in the homepage body, distinct metadata for every page, First and Data demo and project links verified.`,
 );
 assert.match(
   readFileSync("dist/ai-technology/makaia-crm/index.html", "utf8"),

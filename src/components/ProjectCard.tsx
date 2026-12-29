@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { ArrowUpRight } from "lucide-react";
-import { aiProjects } from "@/data/ai";
+import { aiProjects, football } from "@/data/ai";
 import { projects, uniforms, type ProjectImage } from "@/data/content";
 import { PassingField } from "./PassingChart";
 
@@ -25,8 +25,8 @@ function software(slug: string, cover?: ProjectImage) {
 
 export const work = {
   makaia: design("makaia-sportswear"),
-  gridiron: {
-    ...software("gridiron"),
+  football: {
+    ...software(football.slug),
     category: "Football stats demo",
     summary:
       "Pick a pass to see how far the ball traveled and what happened after the catch.",
@@ -56,10 +56,12 @@ export function ProjectCard({
     <Link
       className={featured ? "featured-project" : "project-row"}
       to={url}
-      aria-label={slug === "gridiron" ? "Gridiron football stats demo" : title}
+      aria-label={
+        slug === football.slug ? `${title} football stats demo` : title
+      }
     >
       <div className={`project-cover cover-${slug}`}>
-        {slug === "gridiron" ? (
+        {slug === football.slug ? (
           <PassingField />
         ) : (
           cover && <img src={cover.src} alt={cover.alt} loading="lazy" />

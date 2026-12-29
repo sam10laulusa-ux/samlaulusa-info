@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { demoPasses as passes } from "@/data/gridiron-demo";
+import { demoPasses as passes } from "@/data/first-and-data-demo";
 
 type Pass = (typeof passes)[number];
 const downs = ["", "1st", "2nd", "3rd", "4th"];

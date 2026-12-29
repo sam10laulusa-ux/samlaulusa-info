@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { football, footballPath } from "@/data/ai";
 import { person, shortBio } from "@/data/content";
 
 export default function About() {
@@ -43,10 +44,9 @@ export default function About() {
             </p>
             <p>
               For fun, I take <Link to="/photography">photos</Link> and follow
-              football. I made{" "}
-              <Link to="/ai-technology/gridiron">Gridiron</Link> so I could
-              compare NFL and college quarterbacks and see which plays accounted
-              for their passing yards.
+              football. I made <Link to={footballPath}>{football.title}</Link>{" "}
+              so I could compare NFL and college quarterbacks and see which
+              plays accounted for their passing yards.
             </p>
           </div>
           <details className="mt-10 border-y border-border py-5">

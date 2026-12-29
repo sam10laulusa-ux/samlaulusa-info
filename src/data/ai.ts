@@ -1,10 +1,15 @@
+export const football = {
+  title: "First and Data",
+  slug: "first-and-data",
+};
+
+export const footballPath = `/ai-technology/${football.slug}`;
+
 export const aiProjects = [
   {
-    slug: "gridiron",
-    title: "Gridiron",
+    ...football,
     category: "Football stats",
-    summary:
-      "Gridiron lets me compare NFL and college football players. Try the passing chart to see how many yards came after each catch.",
+    summary: `I built ${football.title} to compare NFL and college football players. Try the passing chart to see how many yards came after each catch.`,
     tools: ["Next.js", "Python", "SQLite"],
     sections: [
       {

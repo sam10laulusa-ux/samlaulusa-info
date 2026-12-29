@@ -19,7 +19,7 @@ The build restores original encoded assets, builds the application and prerender
 
 - Biography, experience and original projects: `src/data/content.ts`
 - Software projects in `src/data/ai.ts` and portfolio links in `src/components/ProjectCard.tsx`
-- Gridiron’s 20 fictional plays in `src/data/gridiron-demo.ts` and the interactive passing chart in `src/components/PassingChart.tsx`
+- First and Data’s 20 fictional plays in `src/data/first-and-data-demo.ts` and the interactive passing chart in `src/components/PassingChart.tsx`
 - Uniform mockups from Makaia’s public portfolio in `public/designs`
 - Featured photographs, order, captions and alternative text: `src/data/photography.ts`
 - Search metadata and prerendered routes: `src/data/seo.ts`

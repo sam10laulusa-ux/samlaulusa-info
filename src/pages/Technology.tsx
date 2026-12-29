@@ -1,6 +1,6 @@
 import { Link, useParams } from "react-router";
 import { ArrowLeft } from "lucide-react";
-import { aiProjects } from "@/data/ai";
+import { aiProjects, football } from "@/data/ai";
 import { ProjectCard, work } from "@/components/ProjectCard";
 import { PassingChart } from "@/components/PassingChart";
 import NotFound from "./NotFound";
@@ -18,7 +18,7 @@ export function AICaseStudy() {
       <header className="page-intro">
         <h1>
           {project.title}
-          {slug === "gridiron" && <span> · Football stats</span>}
+          {slug === football.slug && <span> · Football stats</span>}
         </h1>
         <p>{project.summary}</p>
         {project.url && (
@@ -32,7 +32,7 @@ export function AICaseStudy() {
           </a>
         )}
       </header>
-      {slug === "gridiron" && <PassingChart />}
+      {slug === football.slug && <PassingChart />}
       <div className="case-layout">
         <div>
           {project.sections.map((section) => (
@@ -45,10 +45,10 @@ export function AICaseStudy() {
         <aside>
           <h2>Built with</h2>
           <p>{project.tools.join(", ")}</p>
-          {slug === "gridiron" && (
+          {slug === football.slug && (
             <p>
-              Gridiron runs on my laptop. The demo above uses fictional plays
-              from its test game.
+              {project.title} runs on my laptop. The demo above uses fictional
+              plays from its test game.
             </p>
           )}
           {slug?.startsWith("makaia") && (
@@ -74,7 +74,7 @@ export default function Technology() {
         </p>
       </header>
       <div className="project-rows">
-        {[work.gridiron, work.crm, work.stores].map((p) => (
+        {[work.football, work.crm, work.stores].map((p) => (
           <ProjectCard key={p.slug} project={p} />
         ))}
       </div>

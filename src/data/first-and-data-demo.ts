@@ -1,4 +1,4 @@
-// Gridiron's fictional Port Haven vs. Copper Bay fixture (NFL-2026-01-1).
+// First and Data's fictional Port Haven vs. Copper Bay fixture (NFL-2026-01-1).
 // x and depth are target coordinates in yards from the snap. Positive x is right.
 export const demoPasses = [
   { quarter: 1, clock: "14:14", down: 2, distance: 11, depth: -3, yards: 2, result: "complete", zone: "left", x: -13.83, route: "Screen" },

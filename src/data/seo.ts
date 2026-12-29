@@ -1,17 +1,15 @@
 import { projects, shortBio } from "./content";
-import { aiProjects } from "./ai";
+import { aiProjects, football } from "./ai";
 
 type Metadata = { title: string; description: string };
 const pages: Record<string, Metadata> = {
   "/": {
     title: "Sam Laulusa | Makaia Sportswear Founder & Designer",
-    description:
-      "Sam Laulusa runs Makaia Sportswear in Stafford, Virginia. See his uniform designs and try Gridiron, his football stats app.",
+    description: `Sam Laulusa runs Makaia Sportswear in Stafford, Virginia. See his uniform designs and try ${football.title}, his football stats app.`,
   },
   "/ai-technology": {
     title: "Software projects",
-    description:
-      "See how Sam uses AI to help build software for Makaia Sportswear and try the interactive passing chart from Gridiron.",
+    description: `See how Sam uses AI to help build software for Makaia Sportswear and try the interactive passing chart from ${football.title}.`,
   },
   "/business": {
     title: "Running Makaia Sportswear",
@@ -60,8 +58,8 @@ for (const p of projects)
 for (const p of aiProjects)
   pages[`/ai-technology/${p.slug}`] = {
     title:
-      p.slug === "gridiron"
-        ? "Gridiron · NFL and college football stats"
+      p.slug === football.slug
+        ? `${p.title} · NFL and college football stats`
         : p.title,
     description: p.summary,
   };

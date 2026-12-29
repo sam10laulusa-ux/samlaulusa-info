@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { football, footballPath } from "@/data/ai";
 import { ArrowDown, ArrowRight, MapPin } from "lucide-react";
 import { person } from "@/data/content";
 import { ProjectCard, work } from "@/components/ProjectCard";
@@ -19,7 +20,7 @@ export default function Home() {
             I’m Sam Laulusa, founder of{" "}
             <Link to="/business">Makaia Sportswear</Link>. I work with coaches
             on custom jerseys and use AI to help build their team stores. For
-            fun, I built <Link to="/ai-technology/gridiron">Gridiron</Link> to
+            fun, I built <Link to={footballPath}>{football.title}</Link> to
             compare NFL and college football stats.
           </p>
           <div className="hero-actions">
@@ -49,7 +50,7 @@ export default function Home() {
         </div>
         <div className="featured-grid">
           <ProjectCard heading="h3" project={work.makaia} featured />
-          <ProjectCard heading="h3" project={work.gridiron} featured />
+          <ProjectCard heading="h3" project={work.football} featured />
         </div>
         <div className="project-rows">
           <ProjectCard heading="h3" project={work.crm} />

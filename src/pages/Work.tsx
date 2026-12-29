@@ -5,7 +5,7 @@ import { ProjectCard, work } from "@/components/ProjectCard";
 const categories = {
   All: Object.values(work),
   Design: [work.makaia, work.league, work.social],
-  Software: [work.gridiron, work.crm, work.stores],
+  Software: [work.football, work.crm, work.stores],
   Photography: [work.photos],
 };
 type Category = keyof typeof categories;
