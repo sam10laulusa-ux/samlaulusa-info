@@ -106,7 +106,11 @@ assert.match(
   footballDemo.replaceAll("<!-- -->", ""),
   /13 of 20 passes for 179 yards/,
 );
-const mainText = readFileSync("dist/index.html", "utf8")
+const home = readFileSync("dist/index.html", "utf8");
+assert.match(home, /Founder and owner of/);
+assert.match(home, /src="\/designs\/utah-mountain-rugby-kit\.webp"/);
+assert.doesNotMatch(home, /mountain-view-bruins-rugby-kit/);
+const mainText = home
   .match(/<main[^>]*>([\s\S]*?)<\/main>/)[1]
   .replace(/<svg[\s\S]*?<\/svg>/g, "")
   .replace(/<[^>]+>/g, " ")

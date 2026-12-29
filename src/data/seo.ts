@@ -4,8 +4,8 @@ import { aiProjects, football } from "./ai";
 type Metadata = { title: string; description: string };
 const pages: Record<string, Metadata> = {
   "/": {
-    title: "Sam Laulusa | Makaia Sportswear Founder & Designer",
-    description: `Sam Laulusa runs Makaia Sportswear in Stafford, Virginia. See his uniform designs and try ${football.title}, his football stats app.`,
+    title: "Sam Laulusa | Founder and Owner of Makaia Sportswear",
+    description: `Sam Laulusa owns Makaia Sportswear and oversees custom uniform production. See his work and try ${football.title}, his football stats app.`,
   },
   "/ai-technology": {
     title: "Software projects",

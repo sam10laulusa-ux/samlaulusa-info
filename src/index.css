@@ -249,12 +249,21 @@ html {
   display: block;
   color: #99b4c8;
 }
+.hero-copy h1 a:hover {
+  color: #b9d1e2;
+}
+.hero-intro p + p {
+  margin-top: 14px;
+}
 .hero-intro {
   max-width: 588px;
   color: #c4c5ca;
   font-size: clamp(1.02rem, 1.35vw, 1.19rem);
   line-height: 1.68;
   text-wrap: pretty;
+}
+.hero-intro a {
+  white-space: nowrap;
 }
 .hero-intro a,
 .business-details p a {
@@ -963,9 +972,6 @@ html {
   .hero-copy h1 {
     font-size: clamp(1.75rem, 8.25vw, 3.15rem);
     margin: 6px 0 0;
-  }
-  .hero-copy h1 span {
-    display: inline;
   }
   .hero-portrait {
     grid-column: 1;

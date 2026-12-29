@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { football, footballPath } from "@/data/ai";
 import { ArrowDown, ArrowRight, MapPin } from "lucide-react";
-import { person } from "@/data/content";
+import { person, uniforms } from "@/data/content";
 import { ProjectCard, work } from "@/components/ProjectCard";
 
 export default function Home() {
@@ -14,15 +14,27 @@ export default function Home() {
             {person.location}
           </p>
           <h1>
-            I design team uniforms <span>and build software.</span>
+            Founder and owner of{" "}
+            <span>
+              <Link to="/business">Makaia Sportswear</Link>
+            </span>
           </h1>
-          <p className="hero-intro">
-            I’m Sam Laulusa, founder of{" "}
-            <Link to="/business">Makaia Sportswear</Link>. I work with coaches
-            on custom jerseys and use AI to help build their team stores. For
-            fun, I built <Link to={footballPath}>{football.title}</Link> to
-            compare NFL and college football stats.
-          </p>
+          <div className="hero-intro">
+            <p>
+              I’m Sam Laulusa. Coaches work directly with me to design their
+              team’s uniforms. I negotiate pricing with my manufacturer and
+              oversee every order through production.
+            </p>
+            <p>
+              I built our{" "}
+              <Link to="/ai-technology/makaia-commerce">
+                online team stores
+              </Link>{" "}
+              with help from AI. My football stats app,{" "}
+              <Link to={footballPath}>{football.title}</Link>, compares NFL and
+              college players.
+            </p>
+          </div>
           <div className="hero-actions">
             <a className="solid-link" href="#work">
               See my work <ArrowDown size={17} aria-hidden="true" />
@@ -49,7 +61,17 @@ export default function Home() {
           </Link>
         </div>
         <div className="featured-grid">
-          <ProjectCard heading="h3" project={work.makaia} featured />
+          <ProjectCard
+            heading="h3"
+            project={{
+              ...work.makaia,
+              cover: uniforms[1],
+              category: "Custom teamwear",
+              summary:
+                "Utah Little Rugby’s jersey features a mountain skyline at sunset.",
+            }}
+            featured
+          />
           <ProjectCard heading="h3" project={work.football} featured />
         </div>
         <div className="project-rows">
