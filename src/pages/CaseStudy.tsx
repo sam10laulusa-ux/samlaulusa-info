@@ -21,8 +21,9 @@ export default function CaseStudy() {
         <h1>{project.title}</h1>
         {apparel ? (
           <p>
-            I started Makaia Sportswear to make custom uniforms for schools and
-            clubs. Here are a few of my designs.
+            At Makaia, I design and supply uniforms for schools and clubs. These
+            are the mockups I use to show teams how a design looks across a full
+            kit.
           </p>
         ) : (
           <p>{project.summary}</p>

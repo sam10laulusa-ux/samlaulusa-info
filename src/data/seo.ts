@@ -5,26 +5,26 @@ type Metadata = { title: string; description: string };
 const pages: Record<string, Metadata> = {
   "/": {
     title: "Sam Laulusa | Founder and Owner of Makaia Sportswear",
-    description: `Sam Laulusa owns Makaia Sportswear and oversees custom uniform production. See his work and try ${football.title}, his football stats app.`,
+    description: `Sam Laulusa designs and supplies uniforms through Makaia Sportswear. Explore how he uses AI in his business and try ${football.title}, his football stats project.`,
   },
   "/ai-technology": {
-    title: "Software projects",
-    description: `See how Sam uses AI to help build software for Makaia Sportswear and try the interactive passing chart from ${football.title}.`,
+    title: "Building software with AI",
+    description: `How Sam uses AI to build tools for his sportswear business and explore NFL and college football stats in ${football.title}.`,
   },
   "/business": {
     title: "Running Makaia Sportswear",
     description:
-      "Sam founded Makaia Sportswear in 2025. Learn how he works with teams and manufacturers on custom uniforms.",
+      "Sam founded Makaia Sportswear in 2025 to design and supply uniforms for schools and clubs. See how he works with coaches on designs and team orders.",
   },
   "/design": {
     title: "Sports design",
     description:
-      "Browse team uniforms designed for Makaia Sportswear and logos and match graphics for Utah Rugby League.",
+      "Sam’s sports design work includes custom uniforms for Makaia Sportswear and club badges and match announcements for Utah Rugby League.",
   },
   "/photography": {
     title: "Photography",
     description:
-      "A gallery of Sam Laulusa’s family portraits, event photography and outdoor photographs.",
+      "Sam Laulusa’s family portraits and event photographs, including an autumn series shot in the last light of the day.",
   },
   "/about": { title: "About", description: shortBio },
   "/contact": {
@@ -35,7 +35,7 @@ const pages: Record<string, Metadata> = {
   "/portfolio": {
     title: "All projects",
     description:
-      "Browse Sam’s work, including custom rugby kits, software for small businesses and an interactive football stats demo.",
+      "Explore Sam Laulusa’s work in sports design and photography, along with the software he’s built for Makaia and his football stats project.",
   },
   "/experience": {
     title: "Work history",

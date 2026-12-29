@@ -14,6 +14,11 @@ let links = 0,
 for (const page of pages) {
   const html = readFileSync(page, "utf8");
   assert.doesNotMatch(html, /gridiron/i, page);
+  assert.doesNotMatch(
+    html,
+    /\b(?:manufactur\w*|production|suppliers?|order minimums?)\b/i,
+    page,
+  );
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1, `${page}: single H1`);
   assert.match(html, /<link rel="canonical" href="https:\/\/samlaulusa.info/);
   const route = page.slice("dist".length, -"index.html".length);
@@ -39,6 +44,9 @@ for (const page of pages) {
     html,
     /Sina HQ|SinaHQ|Auxili|Orem, Utah|Expected Aug 2026|I manage HOA/,
   );
+  for (const [, id] of html.matchAll(/aria-describedby="(summary-[^"]+)"/g)) {
+    assert.equal(html.split(`id="${id}"`).length, 2, `${page}: unique ${id}`);
+  }
   for (const [, path] of html.matchAll(/(?:src|href)="(\/[^"#]*)"/g)) {
     if (path === "/" || path.startsWith("/#")) continue;
     assert(
@@ -110,16 +118,17 @@ const home = readFileSync("dist/index.html", "utf8");
 assert.match(home, /Founder and owner of/);
 assert.match(home, /src="\/designs\/utah-mountain-rugby-kit\.webp"/);
 assert.doesNotMatch(home, /mountain-view-bruins-rugby-kit/);
-const mainText = home
-  .match(/<main[^>]*>([\s\S]*?)<\/main>/)[1]
+assert.match(home, /I design and supply uniforms for schools and clubs/);
+const intro = home
+  .match(/<div class="hero-intro">([\s\S]*?)<\/div>/)[1]
   .replace(/<svg[\s\S]*?<\/svg>/g, "")
   .replace(/<[^>]+>/g, " ")
   .replace(/\s+([,.])/g, "$1")
   .trim()
   .split(/\s+/);
-assert(mainText.length < 150, "Keep homepage copy brief");
+assert(intro.length <= 90, "Keep the opening pitch concise");
 console.log(
-  `PASS: ${mainText.length} words in the homepage body, distinct metadata for every page, First and Data demo and project links verified.`,
+  `PASS: ${intro.length} words in the introduction, distinct metadata for every page, First and Data demo and project links verified.`,
 );
 assert.match(
   readFileSync("dist/ai-technology/makaia-crm/index.html", "utf8"),

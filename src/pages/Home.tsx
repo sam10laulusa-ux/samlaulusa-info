@@ -1,5 +1,4 @@
 import { Link } from "react-router";
-import { football, footballPath } from "@/data/ai";
 import { ArrowDown, ArrowRight, MapPin } from "lucide-react";
 import { person, uniforms } from "@/data/content";
 import { ProjectCard, work } from "@/components/ProjectCard";
@@ -21,18 +20,16 @@ export default function Home() {
           </h1>
           <div className="hero-intro">
             <p>
-              I’m Sam Laulusa. Coaches work directly with me to design their
-              team’s uniforms. I negotiate pricing with my manufacturer and
-              oversee every order through production.
+              I’m Sam Laulusa. I design and supply uniforms for schools and
+              clubs. I also serve on the board of{" "}
+              <Link to="/portfolio/utah-rugby-league">Utah Rugby League</Link>,
+              where I lead marketing and design.
             </p>
             <p>
-              I built our{" "}
-              <Link to="/ai-technology/makaia-commerce">
-                online team stores
-              </Link>{" "}
-              with help from AI. My football stats app,{" "}
-              <Link to={footballPath}>{football.title}</Link>, compares NFL and
-              college players.
+              What drew me to AI was the chance to build the software I needed
+              to run my own business. I used it to create Makaia’s{" "}
+              <Link to="/ai-technology/makaia-commerce">team stores</Link> so a
+              coach can share one link and let families order their own gear.
             </p>
           </div>
           <div className="hero-actions">
@@ -68,7 +65,7 @@ export default function Home() {
               cover: uniforms[1],
               category: "Custom teamwear",
               summary:
-                "Utah Little Rugby’s jersey features a mountain skyline at sunset.",
+                "For Utah Little Rugby, I wrapped a mountain sunset around the jersey and outlined the number in gold so it stands out against the peaks.",
             }}
             featured
           />

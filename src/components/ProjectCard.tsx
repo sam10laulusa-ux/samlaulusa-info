@@ -29,7 +29,7 @@ export const work = {
     ...software(football.slug),
     category: "Football stats demo",
     summary:
-      "Pick a pass to see how far the ball traveled and what happened after the catch.",
+      "I wanted to make my own charts from NFL and college football stats. Try the demo to see how a 24-yard throw became a 40-yard gain.",
   },
   league: design("utah-rugby-league"),
   crm: software("makaia-crm", {
@@ -38,7 +38,7 @@ export const work = {
   }),
   stores: software("makaia-commerce", uniforms[3]),
   social: design("social-media-campaigns"),
-  photos: { ...design("photography"), category: "Lightroom" },
+  photos: { ...design("photography"), category: "Personal work" },
 };
 
 export function ProjectCard({
@@ -56,6 +56,7 @@ export function ProjectCard({
     <Link
       className={featured ? "featured-project" : "project-row"}
       to={url}
+      aria-describedby={`summary-${slug}`}
       aria-label={
         slug === football.slug ? `${title} football stats demo` : title
       }
@@ -70,7 +71,7 @@ export function ProjectCard({
       <div className="project-copy">
         <p className="project-category">{category}</p>
         <Heading>{title}</Heading>
-        <p>{summary}</p>
+        <p id={`summary-${slug}`}>{summary}</p>
       </div>
       <ArrowUpRight className="project-arrow" size={23} aria-hidden="true" />
     </Link>

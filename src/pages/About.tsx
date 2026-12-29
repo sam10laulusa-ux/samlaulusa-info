@@ -19,34 +19,38 @@ export default function About() {
         <div className="col-span-full max-w-2xl lg:col-span-1">
           <div className="space-y-5 text-lg leading-relaxed text-muted-foreground [&_a]:text-foreground [&_a]:underline [&_a]:underline-offset-4">
             <p>
-              I live in {person.location}. I started{" "}
-              <Link to="/business">Makaia Sportswear</Link> in 2025. When a team
-              orders jerseys, I’m the one who draws up the design and talks to
-              the manufacturer about pricing.
+              I’m based in {person.location}, where most of my time goes into
+              growing <Link to="/business">Makaia Sportswear</Link>. I started
+              the business in 2025 to design and supply uniforms for schools and
+              clubs.
             </p>
             <p>
-              I wanted to look up a team and see where we left off. I used
-              Codex, an AI coding assistant, to help build{" "}
-              <Link to="/ai-technology/makaia-crm">Makaia CRM</Link>. It keeps
-              my notes and reminders with the team’s contact details. I decide
-              how it should work and test the changes myself.
+              Rugby is a big part of my design work. I serve on the board of{" "}
+              <Link to="/portfolio/utah-rugby-league">Utah Rugby League</Link>{" "}
+              and lead its marketing. I designed the league shield and several
+              club badges. I also run the league’s social accounts and the Lehi
+              Raiders’ Instagram.
             </p>
             <p>
-              I’m also on the board of{" "}
-              <Link to="/portfolio/utah-rugby-league">Utah Rugby League</Link>.
-              I designed the league and club logos, and I run social media for
-              the league and the Lehi Raiders.
+              I studied communications at Ensign College. Working as a paralegal
+              and later managing homeowners’ associations taught me how much
+              people count on a clear answer and a timely follow-up.
             </p>
             <p>
-              I studied communications at Ensign College. I’ve worked as a
-              paralegal and managed homeowners’ associations in Utah.{" "}
-              <Link to="/experience">See my work history</Link>
+              That’s one reason I built{" "}
+              <Link to="/ai-technology/makaia-crm">Makaia CRM</Link>. When a
+              coach gets back in touch, I want our last conversation right there
+              with the team’s details. I used AI to help write the code, and I’m
+              interested in helping other small business owners learn to build
+              and maintain tools of their own.
             </p>
             <p>
-              For fun, I take <Link to="/photography">photos</Link> and follow
-              football. I made <Link to={footballPath}>{football.title}</Link>{" "}
-              so I could compare NFL and college quarterbacks and see which
-              plays accounted for their passing yards.
+              Outside work, I take my camera along on{" "}
+              <Link to="/photography">family outings</Link> and spend time
+              digging into football stats. I started{" "}
+              <Link to={footballPath}>{football.title}</Link> because I wanted
+              to choose which stats to compare and see where each player landed
+              on the chart.
             </p>
           </div>
           <details className="mt-10 border-y border-border py-5">

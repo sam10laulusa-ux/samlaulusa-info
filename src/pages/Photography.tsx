@@ -59,8 +59,9 @@ export default function Photography() {
       <header className="page-intro photography-intro">
         <h1>Photography</h1>
         <p>
-          I shoot family portraits and events, then edit the photos in
-          Lightroom.
+          I take my camera to family outings and events. Some of my favorite
+          frames happen in passing, like the split second a child looks back
+          across the grass. I edit the photos in Lightroom.
         </p>
       </header>
       <section aria-labelledby="featured-photos">

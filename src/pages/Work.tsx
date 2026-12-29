@@ -37,8 +37,10 @@ export default function Work() {
           </div>
         ) : (
           <p>
-            I design uniforms for Makaia Sportswear and lead design and
-            marketing for Utah Rugby League.
+            Through Makaia Sportswear and Utah Rugby League, I get to design for
+            the field and for fans. A club badge has to stand out on a player’s
+            jersey and still be recognizable in a match announcement on
+            someone’s phone.
           </p>
         )}
       </header>

@@ -10,7 +10,7 @@ export const person = {
 };
 
 export const shortBio =
-  "Sam Laulusa runs Makaia Sportswear, a custom apparel company he founded in 2025. He serves on the board of Utah Rugby League and leads the league’s marketing and design. He lives in Stafford, Virginia.";
+  "Sam Laulusa owns Makaia Sportswear, where he designs and supplies uniforms for schools and clubs. He lives in Stafford, Virginia, and leads marketing and design for Utah Rugby League as a member of its board.";
 
 export interface Experience {
   org: string;
@@ -25,12 +25,12 @@ export interface Experience {
 export const experience: Experience[] = [
   {
     org: "Makaia Sportswear",
-    role: "Founder",
+    role: "Founder and Owner",
     dates: "Aug 2025 – present",
     summary:
-      "I design uniforms for teams and schools and negotiate prices with manufacturers. I use AI to help write the code for Makaia’s online stores.",
+      "I design and supply uniforms for schools and clubs, working with coaches to develop each team’s look. I built Makaia’s online stores so families can order gear directly.",
     detail:
-      "Teams review my mockups and confirm sizes and quantities before I place an order. I work out order minimums with suppliers and oversee production.",
+      "I also built a private customer tracker with the help of Codex. It lets me follow conversations with several people at the same club and plan when to check back.",
     project: { path: "/portfolio/makaia-sportswear", label: "Uniform designs" },
   },
   {
@@ -38,9 +38,9 @@ export const experience: Experience[] = [
     role: "Board Member, Marketing and Design Lead",
     dates: "2026 – present",
     summary:
-      "I designed the league and club logos. I run the social media accounts for Utah Rugby League and the Lehi Raiders.",
+      "I lead design and marketing for the league and manage social media for both the league and the Lehi Raiders. I designed the league shield and three club badges.",
     detail:
-      "I make game day graphics and recruitment posts. I also photograph league events and prepare presentations for potential sponsors.",
+      "Planning around match day I photograph events and use the match schedule to plan coverage. My work also includes player recruitment campaigns and presentations for potential sponsors.",
     project: {
       path: "/portfolio/utah-rugby-league",
       label: "League and club logos",
@@ -52,30 +52,32 @@ export const experience: Experience[] = [
     dates: "Past role · started Dec 2025",
     location: "Draper, UT",
     summary:
-      "I ran meetings and prepared budgets for HOA and condo boards. I worked with contractors on repairs.",
+      "I managed about ten homeowners’ and condominium associations in Utah, preparing budgets and leading board meetings. I coordinated repairs with contractors and kept residents informed.",
     detail:
-      "I answered homeowners’ questions and kept meeting records. For maintenance projects, I collected bids and managed contracts. I also handled insurance and compliance matters.",
+      "For larger projects, I gathered bids for the board to review and managed the contracts once the board chose a contractor. I also handled insurance and compliance questions.",
   },
   {
     org: "AWC",
     role: "Paralegal",
     dates: "Dec 2024 – Dec 2025",
     summary:
-      "I prepared legal documents and maintained confidential case files. I tracked deadlines and shared case updates with attorneys and clients.",
-    detail: "I also researched cases and wrote to outside agencies.",
+      "I prepared legal documents and tracked case deadlines for attorneys. I kept confidential records up to date and communicated with clients about their cases.",
+    detail:
+      "My work included case research and correspondence with outside agencies.",
   },
   {
     org: "Seminaries and Institutes of Religion, The Church of Jesus Christ of Latter-day Saints",
     role: "Program Intern",
     dates: "Dec 2023 – Dec 2024",
     summary:
-      "I helped staff schedule events and prepare outreach materials. I also kept program records.",
+      "I worked with staff to organize events for students and community members. I prepared outreach materials and maintained program records.",
   },
   {
     org: "The Church of Jesus Christ of Latter-day Saints",
     role: "Volunteer Missionary",
     dates: "2018 – 2020",
-    summary: "I organized service projects and gave presentations.",
+    summary:
+      "I organized community service projects and gave presentations to people from a range of backgrounds.",
   },
 ];
 
@@ -159,13 +161,13 @@ export const projects: Project[] = [
     slug: "makaia-sportswear",
     title: "Makaia Sportswear",
     category: "Uniform design",
-    role: "Founder and designer",
+    role: "Founder and owner",
     summary:
-      "Uniform mockups for Mountain View rugby and other school and club teams.",
+      "I design and supply uniforms for schools and clubs. These mockups show how I adapt each team’s colors and crest for rugby and volleyball.",
     cover: uniforms[0],
     story: {
-      title: "Designing a rugby kit",
-      text: "For Mountain View, I used wide gold stripes across the chest and sleeves. On the Utah Little Rugby jersey, the mountain outline wraps around the back, leaving room for the player’s number.",
+      title: "Two takes on a rugby jersey",
+      text: "I gave Mountain View a traditional rugby look with broad gold stripes across the chest and sleeves. For Utah Little Rugby, I used the landscape as the pattern. The peaks continue around the back, with a gold outline separating the player’s number from the mountains.",
     },
     gallery: uniforms,
     links: [
@@ -178,21 +180,25 @@ export const projects: Project[] = [
     title: "Utah Rugby League",
     category: "Logo design",
     role: "Board member and design lead",
-    summary: "I designed the league shield and three club badges.",
-    cover: { src: "/assets/url-logo.png", alt: "Utah Rugby League shield" },
+    summary:
+      "I designed the league shield and three club badges. I use them in match announcements and in presentations to potential sponsors.",
+    cover: {
+      src: "/assets/url-logo.png",
+      alt: "Utah Rugby League shield with a Utah outline above stars and stripes",
+    },
     story: {
-      title: "Club badges",
-      text: "A club badge has to fit on a jersey and still be easy to recognize in a small Instagram profile picture. I also use these marks on match announcements and in proposals for sponsors.",
+      title: "A closer look at the badges",
+      text: "The notch in the top right of the shield follows Utah’s state line. For the Broncos, I worked a mountain ridge into the horse’s mane. The Lehi Raiders mascot has a pink beard and a horned helmet you can spot even in a small profile picture.",
     },
     gallery: [
       {
         src: "/assets/url-logo.png",
-        alt: "Utah Rugby League shield",
+        alt: "Utah Rugby League shield with stars and stripes under the league initials",
         caption: "Utah Rugby League",
       },
       {
         src: "/assets/raiders-logo.png",
-        alt: "Lehi Raiders badge",
+        alt: "Lehi Raiders mascot with a pink beard and a horned helmet",
         caption: "Lehi Raiders",
       },
       {
@@ -202,7 +208,7 @@ export const projects: Project[] = [
       },
       {
         src: "/assets/broncos-logo.png",
-        alt: "Broncos badge",
+        alt: "Gold Broncos horse with a mountain ridge for a mane",
         caption: "Broncos",
       },
     ],
@@ -223,14 +229,14 @@ export const projects: Project[] = [
     category: "Social media",
     role: "Marketing and design lead",
     summary:
-      "I plan posts and design graphics for Utah Rugby League and the Lehi Raiders.",
+      "I run the Instagram accounts for Utah Rugby League and the Lehi Raiders. The league covers the wider competition, while the Raiders account speaks directly to local players and fans.",
     cover: {
       src: "/assets/ig-lehiraiders.jpg",
       alt: "Lehi Raiders Instagram posts",
     },
     story: {
       title: "During the season",
-      text: "I plan posts around the match schedule. I design graphics for upcoming games and player recruitment, then check Instagram’s reports to see which posts reached the most people.",
+      text: "I use the match schedule to plan announcements and design graphics for upcoming games. Between matches I work on recruiting new players and check Instagram’s reports to see which posts reached the most people.",
     },
     links: [
       {
@@ -263,14 +269,14 @@ export const projects: Project[] = [
     category: "Photography",
     role: "Photographer",
     summary:
-      "The gallery includes a fire dance and family portraits at sunset.",
+      "I often take my camera along on family outings. For this autumn series, I photographed the kids with the late afternoon sun behind them.",
     cover: {
       src: "/photos/DSC03951-960.webp",
       alt: "A mother lifting her baby in the evening sun",
     },
     story: {
       title: "Autumn light",
-      text: "I shot these portraits late in the day, with the sun behind the kids. You can see it catching the edges of their hair.",
+      text: "In the first portrait, the sun sits in the space between a mother and her baby. In the next, that same warm light just catches the curls of a child turning back toward me.",
     },
     links: [{ label: "See all my photographs", url: "/photography" }],
   },

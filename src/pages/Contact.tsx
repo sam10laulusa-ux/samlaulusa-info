@@ -97,14 +97,15 @@ export default function Contact() {
             Contact me
           </h1>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
-            Email me or use the form. For custom team apparel, visit{" "}
+            If you’re writing about uniforms, tell me a little about your team
+            and when your season starts. You can also see what’s available at{" "}
             <a
               className="text-ember underline"
               href="https://makaiasportswear.com"
             >
               Makaia Sportswear
             </a>
-            .
+            . For other projects or opportunities, email me or use the form.
           </p>
           <div className="mt-10 space-y-4">
             <div>

@@ -11,8 +11,8 @@ export default function Business() {
           <p className="eyebrow">My business</p>
           <h1>Makaia Sportswear</h1>
           <p>
-            I started Makaia in 2025. I design custom uniforms for schools and
-            clubs and work directly with the manufacturers who make them.
+            I founded Makaia in 2025. I design and supply uniforms for schools
+            and clubs, from youth rugby kits to volleyball jerseys.
           </p>
           <a
             className="solid-link"
@@ -31,25 +31,27 @@ export default function Business() {
       </div>
       <div className="business-details">
         <section>
-          <h2>Working with a team</h2>
+          <h2>Designing for a team</h2>
           <p>
-            I ask the coach what the team needs and how many players are on the
-            roster. I make a mockup so they can see the colors and logo
-            placement before they approve the order. Then I confirm sizes and
-            manage production.
+            I ask the coach what the team needs and which colors and logos they
+            want to use. Then I draw up the front and back so we can see how the
+            team crest and player numbers fit into the design. Once the coach
+            signs off, we confirm sizes for the roster.
           </p>
           <Link className="text-link" to="/portfolio/makaia-sportswear">
             See uniform designs
           </Link>
         </section>
         <section>
-          <h2>Running the business</h2>
+          <h2>Orders and follow-ups</h2>
           <p>
-            I negotiate prices and minimum orders with suppliers. I also built a{" "}
-            <Link to="/ai-technology/makaia-crm">customer tracker</Link> to
-            remind me when to follow up with a team, and{" "}
-            <Link to="/ai-technology/makaia-commerce">online stores</Link> so
-            families can order their own gear.
+            A coach might choose the uniform while families order their own
+            gear. I built{" "}
+            <Link to="/ai-technology/makaia-commerce">online team stores</Link>{" "}
+            so each family can go straight to the right items. On my end, I keep
+            the team’s contacts and notes together in{" "}
+            <Link to="/ai-technology/makaia-crm">Makaia CRM</Link> so I know
+            where we left off when the next season comes around.
           </p>
           <Link className="text-link" to="/contact">
             Ask about uniforms
