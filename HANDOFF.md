@@ -1,8 +1,15 @@
 # Portfolio revamp — handoff
 
-Implemented for samlaulusa.info on November 24, 2026.
+The original revamp was published November 24, 2026. The follow-up copy and usability audit started from commit `3761894`.
 
-## Changes
+## Portfolio audit
+The previous homepage led with broad claims. It now says what Sam does, links directly to Makaia and Gridiron, and shows the projects below the introduction. The project pages use examples in place of numbered steps. The Work page filters the full portfolio, including software, and works with Cloudflare’s trailing slashes.
+
+Gridiron uses the fictional Port Haven game from the app’s demo fixtures. Its 20 attempts include 13 completions for 179 yards. The interactive chart uses those plays locally in the browser. The full app and production database stay private.
+
+Four uniform mockups came from the public Makaia design portfolio. Each WebP matched its public source byte for byte. Treat these as design previews. The gallery retains all 19 original photos and has distinct captions throughout.
+
+## Original revamp
 - Dark editorial design, restrained blue-gray accent, Inter typography and responsive navigation.
 - Home prioritizes practical AI and Makaia, followed by rugby branding and original photography.
 - New AI & Technology index plus CRM and digital-commerce case studies; new Business page and Design route.
@@ -18,7 +25,7 @@ Implemented for samlaulusa.info on November 24, 2026.
 2. Supply the community association role's end date; it is labeled as a past role without inventing one.
 3. Supply approved, redacted CRM screenshots and verify the current Gmail sync activation state. No private CRM records were copied into this repository.
 4. Supply product-development examples with labels identifying AI concept, original design, or manufactured product. Supply an outreach workflow example and measured results before turning those areas into additional completed case studies.
-5. Optional: approved uniform/product photos and a digital-commerce screenshot. Existing brand and marketing work is preserved.
+5. Optional additions include finished product photos and an approved online store screenshot.
 6. Confirm inbox delivery from the retained FormSubmit setup. Client validation was tested without sending an unsolicited email. Provider activation and actual receipt are not verified.
 
 ## Evidence and limits

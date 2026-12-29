@@ -4,13 +4,13 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router";
 import App from "../src/App";
-import { routes, pageMeta } from "../src/data/seo";
+import { routes, pageMeta, canonicalUrl } from "../src/data/seo";
 const base = readFileSync("dist/index.html", "utf8");
 const escape = (s: string) =>
   s.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
 for (const route of routes) {
   const meta = pageMeta(route);
-  const url = "https://samlaulusa.info" + (route === "/" ? "" : route);
+  const url = canonicalUrl(route);
   let html = base
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${escape(meta.title)}</title>`)
     .replace(
@@ -41,7 +41,7 @@ for (const route of routes) {
         </StaticRouter>,
       )}</div>`,
     );
-  if (route === "/journal")
+  if (route === "/journal" || route === "/resume/print")
     html = html.replace(
       "</head>",
       '<meta name="robots" content="noindex"/></head>',
@@ -55,10 +55,7 @@ writeFileSync(
   '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
     routes
       .filter((r) => !["/journal", "/resume/print"].includes(r))
-      .map(
-        (r) =>
-          `<url><loc>https://samlaulusa.info${r === "/" ? "" : r}</loc></url>`,
-      )
+      .map((r) => `<url><loc>${canonicalUrl(r)}</loc></url>`)
       .join("") +
     "</urlset>",
 );

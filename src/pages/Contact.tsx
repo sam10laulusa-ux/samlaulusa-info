@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
-import { Eyebrow, Reveal } from "@/components/ui-primitives";
+
 import { contactReasons, person } from "@/data/content";
 
 interface FormState {
@@ -36,12 +36,13 @@ export default function Contact() {
 
   const validate = (): boolean => {
     const next: Partial<FormState> = {};
-    if (form.name.trim().length < 2) next.name = "Enter your name.";
+    if (form.name.trim().length < 2)
+      next.name = "Enter your name using at least 2 characters.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
       next.email = "Enter a valid email address.";
-    if (!form.reason) next.reason = "Select a reason.";
+    if (!form.reason) next.reason = "Choose a topic.";
     if (form.message.trim().length < 10)
-      next.message = "Write a short message (10 characters or more).";
+      next.message = "Write at least 10 characters.";
     setErrors(next);
     const first = Object.keys(next)[0];
     if (first) document.getElementById(first)?.focus();
@@ -91,22 +92,20 @@ export default function Contact() {
   return (
     <section className="container-x pb-24 pt-32 md:pt-40">
       <div className="grid gap-16 lg:grid-cols-[1fr_1.2fr]">
-        <Reveal>
-          <Eyebrow index="01">Contact</Eyebrow>
-          <h1 className="mt-6 font-display text-4xl font-light leading-tight md:text-6xl">
-            Let's start a conversation<span className="text-ember">.</span>
+        <div>
+          <h1 className="font-display text-4xl leading-tight md:text-6xl">
+            Contact me
           </h1>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
-            Have a business challenge, a creative project, or a collaboration in
-            mind? I would like to hear about it. For custom team apparel, visit
-            Makaia Sportswear.
+            Email me or use the form. For custom team apparel, visit{" "}
+            <a
+              className="text-ember underline"
+              href="https://makaiasportswear.com"
+            >
+              Makaia Sportswear
+            </a>
+            .
           </p>
-          <a
-            className="mt-6 inline-block text-ember underline"
-            href="https://makaiasportswear.com"
-          >
-            Visit Makaia Sportswear
-          </a>
           <div className="mt-10 space-y-4">
             <div>
               <p className={label}>Email</p>
@@ -122,7 +121,7 @@ export default function Contact() {
               <p className="text-lg">{person.location}</p>
             </div>
             <div>
-              <p className={label}>Elsewhere</p>
+              <p className={label}>Social profiles</p>
               <div className="flex gap-5">
                 {person.socials.map((s) => (
                   <a
@@ -138,15 +137,16 @@ export default function Contact() {
               </div>
             </div>
           </div>
-        </Reveal>
+        </div>
 
-        <Reveal delay={0.1}>
+        <div>
           {status === "sent" ? (
             <div className="rounded-lg border border-ember/40 bg-ink-2 p-10 text-center">
-              <p className="font-display text-3xl">Message sent.</p>
+              <p className="font-display text-3xl" role="status">
+                Message sent.
+              </p>
               <p className="mt-4 text-muted-foreground">
-                Thanks for reaching out. Your message has been submitted — I
-                will get back to you soon. You can also email me directly at{" "}
+                Thanks for writing. You can also email me at{" "}
                 <a
                   href={`mailto:${person.email}`}
                   className="text-ember underline"
@@ -157,7 +157,7 @@ export default function Contact() {
               </p>
               <button
                 onClick={() => setStatus("idle")}
-                className="mt-8 rounded-full border border-border px-6 py-2.5 text-sm text-muted-foreground transition-colors hover:border-ember hover:text-ember"
+                className="mt-8 rounded-sm border border-border px-6 py-2.5 text-sm text-muted-foreground transition-colors hover:border-ember hover:text-ember"
               >
                 Send another message
               </button>
@@ -176,12 +176,13 @@ export default function Contact() {
                   </label>
                   <input
                     id="name"
+                    autoComplete="name"
+                    required
                     aria-invalid={Boolean(errors.name)}
                     aria-describedby={errors.name ? "name-error" : undefined}
                     className={field}
                     value={form.name}
                     onChange={set("name")}
-                    placeholder="Your name"
                   />
                   {errors.name && (
                     <p id="name-error" role="alert" className={err}>
@@ -195,6 +196,8 @@ export default function Contact() {
                   </label>
                   <input
                     id="email"
+                    autoComplete="email"
+                    required
                     aria-invalid={Boolean(errors.email)}
                     aria-describedby={errors.email ? "email-error" : undefined}
                     type="email"
@@ -217,18 +220,20 @@ export default function Contact() {
                   </label>
                   <input
                     id="organization"
+                    autoComplete="organization"
                     className={field}
                     value={form.organization}
                     onChange={set("organization")}
-                    placeholder="Company, school, club…"
+                    placeholder="Optional"
                   />
                 </div>
                 <div>
                   <label htmlFor="reason" className={label}>
-                    Reason for contacting *
+                    Topic *
                   </label>
                   <select
                     id="reason"
+                    required
                     aria-invalid={Boolean(errors.reason)}
                     aria-describedby={
                       errors.reason ? "reason-error" : undefined
@@ -237,7 +242,7 @@ export default function Contact() {
                     value={form.reason}
                     onChange={set("reason")}
                   >
-                    <option value="">Select…</option>
+                    <option value="">Choose a topic</option>
                     {contactReasons.map((r) => (
                       <option key={r} value={r}>
                         {r}
@@ -257,6 +262,7 @@ export default function Contact() {
                 </label>
                 <textarea
                   id="message"
+                  required
                   aria-invalid={Boolean(errors.message)}
                   aria-describedby={
                     errors.message ? "message-error" : undefined
@@ -265,7 +271,7 @@ export default function Contact() {
                   className={field}
                   value={form.message}
                   onChange={set("message")}
-                  placeholder="Tell me about the opportunity or project…"
+                  placeholder="How can I help?"
                 />
                 {errors.message && (
                   <p id="message-error" role="alert" className={err}>
@@ -278,7 +284,7 @@ export default function Contact() {
                   role="alert"
                   className="rounded-md border border-ember/40 bg-ink-3 px-4 py-3 text-sm text-muted-foreground"
                 >
-                  The message could not be sent. Please email me directly at{" "}
+                  Your message didn’t go through. Try again or email me at{" "}
                   <a
                     href={`mailto:${person.email}`}
                     className="text-ember underline"
@@ -291,13 +297,13 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="w-full rounded-full bg-ember px-6 py-3.5 text-sm font-medium text-[hsl(var(--ink))] transition-colors hover:bg-ember-deep hover:text-bone disabled:opacity-60"
+                className="w-full rounded-sm bg-ember px-6 py-3.5 text-sm font-medium text-[hsl(var(--ink))] transition-colors hover:bg-ember-deep hover:text-ink disabled:opacity-60"
               >
-                {status === "sending" ? "Sending…" : "Send Message"}
+                {status === "sending" ? "Sending…" : "Send message"}
               </button>
             </form>
           )}
-        </Reveal>
+        </div>
       </div>
     </section>
   );

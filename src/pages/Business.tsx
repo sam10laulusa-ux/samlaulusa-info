@@ -1,38 +1,18 @@
 import { Link } from "react-router";
+import { ArrowUpRight } from "lucide-react";
+import { uniforms } from "@/data/content";
+
 export default function Business() {
+  const kit = uniforms[1];
   return (
     <div className="container-x page-shell">
-      <header className="page-intro">
-        <p className="eyebrow">Business · Current focus</p>
-        <h1>
-          Building Makaia.
-          <br />
-          <span>From the ground up.</span>
-        </h1>
-        <p>
-          Makaia Sportswear brings together the things I care about: business,
-          design, sport and practical technology. It is my current venture and
-          primary professional focus.
-        </p>
-      </header>
       <div className="business-feature">
-        <div className="brand-art">
-          <img
-            src="/assets/makaia-logo-bone.png"
-            alt="Makaia Sportswear logo"
-          />
-        </div>
-        <div>
-          <p className="eyebrow">Founder · Makaia Sportswear</p>
-          <h2>
-            Custom apparel.
-            <br />A personal approach.
-          </h2>
+        <header className="page-intro">
+          <p className="eyebrow">My business</p>
+          <h1>Makaia Sportswear</h1>
           <p>
-            Custom team uniforms, sportswear, organizational apparel and branded
-            clothing. I connect the creative work with the operations behind it:
-            product concepts, suppliers, pricing, customer communication and
-            production coordination.
+            I started Makaia in 2025. I design custom uniforms for schools and
+            clubs and work directly with the manufacturers who make them.
           </p>
           <a
             className="solid-link"
@@ -40,45 +20,41 @@ export default function Business() {
             target="_blank"
             rel="noreferrer"
           >
-            Visit Makaia Sportswear
+            Visit Makaia Sportswear{" "}
+            <ArrowUpRight size={17} aria-hidden="true" />
           </a>
-        </div>
+        </header>
+        <figure>
+          <img src={kit.src} alt={kit.alt} width="1400" height="1050" />
+          <figcaption>{kit.caption} uniform mockup</figcaption>
+        </figure>
       </div>
-      <section className="section-space">
-        <div className="capabilities">
-          {[
-            [
-              "Brand & creative direction",
-              "Developing the identity, apparel concepts and visual language of the business.",
-            ],
-            [
-              "Product & production",
-              "Working through designs, sourcing, pricing and manufacturing coordination.",
-            ],
-            [
-              "Digital commerce",
-              "Building and maintaining a website and dedicated team-store experiences with AI assistance.",
-            ],
-            [
-              "Business operations",
-              "Organizing prospects, supporting customer conversations and keeping follow-up work visible.",
-            ],
-          ].map(([h, p]) => (
-            <article key={h}>
-              <h3>{h}</h3>
-              <p>{p}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-      <div className="related-links">
-        <Link to="/portfolio/makaia-sportswear">
-          Explore the brand case study
-        </Link>
-        <Link to="/ai-technology/makaia-commerce">
-          See the digital commerce work
-        </Link>
-        <Link to="/ai-technology/makaia-crm">Explore the CRM</Link>
+      <div className="business-details">
+        <section>
+          <h2>Working with a team</h2>
+          <p>
+            I ask the coach what the team needs and how many players are on the
+            roster. I make a mockup so they can see the colors and logo
+            placement before they approve the order. Then I confirm sizes and
+            manage production.
+          </p>
+          <Link className="text-link" to="/portfolio/makaia-sportswear">
+            See uniform designs
+          </Link>
+        </section>
+        <section>
+          <h2>Running the business</h2>
+          <p>
+            I negotiate prices and minimum orders with suppliers. I also built a{" "}
+            <Link to="/ai-technology/makaia-crm">customer tracker</Link> to
+            remind me when to follow up with a team, and{" "}
+            <Link to="/ai-technology/makaia-commerce">online stores</Link> so
+            families can order their own gear.
+          </p>
+          <Link className="text-link" to="/contact">
+            Ask about uniforms
+          </Link>
+        </section>
       </div>
     </div>
   );

@@ -7,12 +7,33 @@ const walk = (dir) =>
       : [dir + "/" + n],
   );
 const pages = walk("dist").filter((p) => p.endsWith(".html"));
+const descriptions = new Set();
+const sitemap = readFileSync("dist/sitemap.xml", "utf8");
 let links = 0,
   images = 0;
 for (const page of pages) {
   const html = readFileSync(page, "utf8");
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1, `${page}: single H1`);
   assert.match(html, /<link rel="canonical" href="https:\/\/samlaulusa.info/);
+  const route = page.slice("dist".length, -"index.html".length);
+  const canonical = "https://samlaulusa.info" + route;
+  assert(html.includes(`<link rel="canonical" href="${canonical}"`), page);
+  assert(html.includes(`<meta property="og:url" content="${canonical}"`), page);
+  assert.equal(
+    sitemap.includes(`<loc>${canonical}</loc>`),
+    !html.includes('content="noindex"'),
+    page,
+  );
+  const description = html.match(
+    /<meta name="description" content="([^"]+)"/,
+  )?.[1];
+  assert(description, page);
+  descriptions.add(description);
+  assert.doesNotMatch(
+    html,
+    /<ol\b|Building businesses\.|Creative &amp; AI Solutions Builder|real-world challenges|[Ii]mplemented solution|[Vv]erified outcome|rather than|[Ii]t.s not .*?but |127\.0\.0\.1|localhost/,
+    page,
+  );
   assert.doesNotMatch(
     html,
     /Sina HQ|SinaHQ|Auxili|Orem, Utah|Expected Aug 2026|I manage HOA/,
@@ -41,6 +62,51 @@ console.log(
   `PASS: ${pages.length} prerendered pages, ${links} internal links/assets, ${images} image descriptions; all 19 photos preserved; stale claims absent.`,
 );
 
-const titleSet = new Set(pages.map(p => readFileSync(p,"utf8").match(/<title>([\s\S]*?)<\/title>/)?.[1]));
-assert(titleSet.size >= 16, "Page-specific titles must be generated");
-assert.match(readFileSync("dist/ai-technology/makaia-crm/index.html","utf8"), /<meta property="og:title" content="Makaia CRM/);
+const titleSet = new Set(
+  pages.map(
+    (p) => readFileSync(p, "utf8").match(/<title>([\s\S]*?)<\/title>/)?.[1],
+  ),
+);
+assert.equal(
+  titleSet.size,
+  pages.length,
+  "Page-specific titles must be generated",
+);
+assert.equal(
+  descriptions.size,
+  pages.length,
+  "Each page needs its own description",
+);
+for (const root of [
+  "dist",
+  "dist/portfolio",
+  "dist/ai-technology",
+  "dist/about",
+]) {
+  assert.match(
+    readFileSync(root + "/index.html", "utf8"),
+    /href="\/ai-technology\/gridiron"/,
+  );
+}
+const gridiron = readFileSync("dist/ai-technology/gridiron/index.html", "utf8");
+assert.match(gridiron, /Fictional game/);
+assert.equal((gridiron.match(/class="pass-target"/g) || []).length, 20);
+assert.match(
+  gridiron.replaceAll("<!-- -->", ""),
+  /13 of 20 passes for 179 yards/,
+);
+const mainText = readFileSync("dist/index.html", "utf8")
+  .match(/<main[^>]*>([\s\S]*?)<\/main>/)[1]
+  .replace(/<svg[\s\S]*?<\/svg>/g, "")
+  .replace(/<[^>]+>/g, " ")
+  .replace(/\s+([,.])/g, "$1")
+  .trim()
+  .split(/\s+/);
+assert(mainText.length < 150, "Keep homepage copy brief");
+console.log(
+  `PASS: ${mainText.length} words in the homepage body, distinct metadata for every page, Gridiron demo and project links verified.`,
+);
+assert.match(
+  readFileSync("dist/ai-technology/makaia-crm/index.html", "utf8"),
+  /<meta property="og:title" content="Makaia CRM/,
+);

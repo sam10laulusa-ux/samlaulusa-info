@@ -1,108 +1,22 @@
-import { useEffect } from "react";
 import { Link } from "react-router";
-import {
-  coreCompetencies,
-  education,
-  experience,
-  person,
-  shortBio,
-} from "@/data/content";
+import { ResumeContent } from "./Resume";
 
 export default function PrintResume() {
-  useEffect(() => {
-    document.title = "Sam Laulusa — Résumé (Print)";
-    return () => {
-      document.title =
-        "Sam Laulusa | Entrepreneur, Creative & AI Solutions Builder";
-    };
-  }, []);
-
   return (
-    <div className="print-page bg-white text-black">
-      <div className="no-print container-x flex items-center justify-between border-b border-border py-4">
-        <Link
-          to="/resume"
-          className="font-mono2 text-xs uppercase tracking-[0.2em] text-muted-foreground hover:text-ember"
-        >
-          ← Back to résumé
+    <main className="print-page min-h-screen bg-white text-black print:min-h-0">
+      <div className="no-print mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-4 border-b border-border px-6 py-4">
+        <Link className="underline underline-offset-4" to="/resume">
+          Back to résumé
         </Link>
         <button
+          type="button"
           onClick={() => window.print()}
-          className="rounded-full bg-ember px-5 py-2 text-sm font-medium text-[hsl(var(--ink))]"
+          className="bg-black px-5 py-2 text-white"
         >
-          Print / Save as PDF
+          Print or save as PDF
         </button>
       </div>
-
-      <div className="mx-auto max-w-3xl bg-white px-8 py-12 text-black">
-        <header className="border-b-2 border-black pb-4">
-          <h1 className="font-display text-4xl">SAM LAULUSA</h1>
-          <p className="mt-2 text-sm">
-            {person.location} · {person.email}
-          </p>
-        </header>
-
-        <section className="mt-6">
-          <h2 className="font-mono2 text-xs uppercase tracking-[0.2em]">
-            Professional Summary
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed">{shortBio}</p>
-        </section>
-
-        <section className="mt-6">
-          <h2 className="font-mono2 text-xs uppercase tracking-[0.2em]">
-            Core Competencies
-          </h2>
-          <p className="mt-2 text-sm">{coreCompetencies.join(" · ")}</p>
-        </section>
-
-        <section className="mt-6">
-          <h2 className="font-mono2 text-xs uppercase tracking-[0.2em]">
-            Experience & Leadership
-          </h2>
-          {experience.map((e) => (
-            <div key={e.org + e.role} className="mt-4">
-              <div className="flex items-baseline justify-between gap-4">
-                <h3 className="text-sm font-semibold">
-                  {e.role} | {e.org}
-                  {e.location ? `, ${e.location}` : ""}
-                </h3>
-                <p className="shrink-0 text-xs">{e.dates}</p>
-              </div>
-              <ul className="mt-1 list-disc pl-5 text-sm leading-relaxed">
-                <li>{e.summary}</li>
-                {e.responsibilities.map((r, i) => (
-                  <li key={i}>{r}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </section>
-
-        <section className="mt-6">
-          <h2 className="font-mono2 text-xs uppercase tracking-[0.2em]">
-            Education & Certifications
-          </h2>
-          <div className="mt-2 flex items-baseline justify-between">
-            <p className="text-sm font-semibold">
-              {education.degree} | {education.school}
-            </p>
-            <p className="text-xs">{education.expected}</p>
-          </div>
-        </section>
-
-        <section className="mt-6">
-          <h2 className="font-mono2 text-xs uppercase tracking-[0.2em]">
-            Technical Skills
-          </h2>
-          <p className="mt-2 text-sm">
-            Adobe Creative Cloud: Illustrator, Photoshop, Lightroom | Design:
-            Canva | Microsoft 365: Excel, Word, PowerPoint, Outlook | Social
-            Media: Instagram, Facebook, LinkedIn, TikTok, X, and platform
-            analytics
-          </p>
-        </section>
-      </div>
-    </div>
+      <ResumeContent />
+    </main>
   );
 }

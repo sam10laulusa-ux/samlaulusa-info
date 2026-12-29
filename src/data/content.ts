@@ -1,15 +1,7 @@
-// ─────────────────────────────────────────────────────────────
-// Single source of truth for site content.
-// Sourced from Sam Laulusa's résumé. Copy follows plain,
-// direct English: short sentences, active voice, simple words.
-// ─────────────────────────────────────────────────────────────
-
 export const person = {
   name: "Sam Laulusa",
   location: "Stafford, Virginia",
   email: "sam10laulusa@outlook.com",
-  roles: ["Entrepreneur", "Creative", "AI Solutions Builder"],
-  tagline: "Building businesses. Creating experiences. Solving problems.",
   socials: [
     { label: "LinkedIn", url: "https://www.linkedin.com/in/sam-laulusa" },
     { label: "Instagram", url: "https://www.instagram.com/samlaulusa/" },
@@ -18,222 +10,132 @@ export const person = {
 };
 
 export const shortBio =
-  "Sam Laulusa is an entrepreneur and creative professional based in Stafford, Virginia. He operates Makaia Sportswear and uses design, communication and AI-assisted development to solve practical business problems.";
-export const longBio = [
-  "I'm Sam Laulusa, an entrepreneur and creative professional in Stafford, Virginia. My primary focus is growing Makaia Sportswear, a custom apparel business for teams, schools and organizations.",
-  "Running a small business brings design, customer relationships, production and operations into the same day. I develop the brand and products, coordinate suppliers, and work with customers from the first conversation through production.",
-  "I use AI-assisted development to build practical tools for that work. My role is to understand the business problem, define what a useful solution needs to do, and guide, review and test the work with AI coding assistants. I bring a business and creative perspective rather than a traditional software engineering background.",
-  "My background includes communications, social media marketing, graphic design, legal administration and community association management. In my former community manager role, I coordinated vendors, prepared board communications and supported day-to-day operations.",
-  "My work with Utah Rugby League spans board leadership, branding, club identities and sports marketing. Photography is another way I pay attention: to people, to light and to the small moments that deserve to be kept.",
-];
+  "Sam Laulusa runs Makaia Sportswear, a custom apparel company he founded in 2025. He serves on the board of Utah Rugby League and leads the league’s marketing and design. He lives in Stafford, Virginia.";
+
 export interface Experience {
   org: string;
   role: string;
   dates: string;
   location?: string;
   summary: string;
-  responsibilities: string[];
-  skills: string[];
-  kind: "professional" | "leadership" | "service";
+  detail?: string;
+  project?: { path: string; label: string };
 }
 
 export const experience: Experience[] = [
+  {
+    org: "Makaia Sportswear",
+    role: "Founder",
+    dates: "Aug 2025 – present",
+    summary:
+      "I design uniforms for teams and schools and negotiate prices with manufacturers. I use AI to help write the code for Makaia’s online stores.",
+    detail:
+      "Teams review my mockups and confirm sizes and quantities before I place an order. I work out order minimums with suppliers and oversee production.",
+    project: { path: "/portfolio/makaia-sportswear", label: "Uniform designs" },
+  },
+  {
+    org: "Utah Rugby League",
+    role: "Board Member, Marketing and Design Lead",
+    dates: "2026 – present",
+    summary:
+      "I designed the league and club logos. I run the social media accounts for Utah Rugby League and the Lehi Raiders.",
+    detail:
+      "I make game day graphics and recruitment posts. I also photograph league events and prepare presentations for potential sponsors.",
+    project: {
+      path: "/portfolio/utah-rugby-league",
+      label: "League and club logos",
+    },
+  },
   {
     org: "Community Solutions & Sales (An Associa Company)",
     role: "Community Association Manager",
     dates: "Past role · started Dec 2025",
     location: "Draper, UT",
     summary:
-      "I managed HOA and condominium communities. I was the main contact for board members, homeowners, vendors, and our internal team.",
-    responsibilities: [
-      "Prepared board packets, agendas, meeting minutes, budgets, financial summaries, and owner communications",
-      "Managed bids, contracts, maintenance, insurance, compliance, and capital projects from start to finish",
-      "Ran board and annual meetings, resolved owner questions, maintained records and tracked follow-up items",
-    ],
-    skills: [
-      "Community Association Management",
-      "Board Relations",
-      "Vendor Coordination",
-      "Budget Support",
-      "Stakeholder Communication",
-    ],
-    kind: "professional",
+      "I ran meetings and prepared budgets for HOA and condo boards. I worked with contractors on repairs.",
+    detail:
+      "I answered homeowners’ questions and kept meeting records. For maintenance projects, I collected bids and managed contracts. I also handled insurance and compliance matters.",
   },
   {
     org: "AWC",
     role: "Paralegal",
     dates: "Dec 2024 – Dec 2025",
     summary:
-      "I prepared and organized legal documents, letters, case files, and confidential records. I kept the work accurate and on time.",
-    responsibilities: [
-      "Did research, tracked cases, and shared information with attorneys, clients, and agencies",
-    ],
-    skills: [
-      "Professional Writing",
-      "Research",
-      "Records Management",
-      "Deadline Compliance",
-    ],
-    kind: "professional",
+      "I prepared legal documents and maintained confidential case files. I tracked deadlines and shared case updates with attorneys and clients.",
+    detail: "I also researched cases and wrote to outside agencies.",
   },
   {
     org: "Seminaries and Institutes of Religion, The Church of Jesus Christ of Latter-day Saints",
     role: "Program Intern",
     dates: "Dec 2023 – Dec 2024",
     summary:
-      "I helped with program administration, scheduling, records, outreach, and events. I also prepared communication materials.",
-    responsibilities: [
-      "Worked with students, staff, and community members in a service-focused environment",
-    ],
-    skills: [
-      "Program Administration",
-      "Event Coordination",
-      "Communication Materials",
-      "Outreach",
-    ],
-    kind: "professional",
-  },
-  {
-    org: "Utah Rugby League",
-    role: "Board Member & Marketing and Design Lead",
-    dates: "2026 – Present",
-    summary:
-      "I lead the league's branding, graphic design, social media, campaigns, sponsor materials, and event marketing.",
-    responsibilities: [
-      "I also help with player recruitment, sponsor outreach, and league growth",
-    ],
-    skills: [
-      "Brand Strategy",
-      "Graphic Design",
-      "Social Media Marketing",
-      "Event Marketing",
-      "Sponsorship Materials",
-    ],
-    kind: "leadership",
-  },
-  {
-    org: "Makaia Sportswear",
-    role: "Founder",
-    dates: "Aug 2025 – Present",
-    summary:
-      "I built a custom sportswear company from the ground up. I develop the brand, the products, the pricing, and the sales process.",
-    responsibilities: [
-      "I find manufacturers, negotiate prices and order minimums, manage production, and talk to customers every day",
-    ],
-    skills: [
-      "Entrepreneurship",
-      "Product Development",
-      "Supplier Coordination",
-      "Pricing",
-      "Sales",
-    ],
-    kind: "leadership",
+      "I helped staff schedule events and prepare outreach materials. I also kept program records.",
   },
   {
     org: "The Church of Jesus Christ of Latter-day Saints",
     role: "Volunteer Missionary",
     dates: "2018 – 2020",
-    summary:
-      "I gave presentations, organized service projects, and built relationships with people from many different backgrounds.",
-    responsibilities: [],
-    skills: ["Public Speaking", "Service", "Relationship Building"],
-    kind: "service",
+    summary: "I organized service projects and gave presentations.",
   },
 ];
 
 export const education = {
-  degree: "Communications studies",
+  subject: "Communications studies",
   school: "Ensign College, Salt Lake City, UT",
-  expected: "",
-  certificates: [] as string[],
-  technical: ["Microsoft Excel"],
 };
 
-export const skillGroups = [
-  {
-    title: "Leadership & Management",
-    skills: [
-      "Community Association Management",
-      "Project Management",
-      "Vendor Coordination",
-      "Board Relations",
-      "Stakeholder Communication",
-      "Meeting Facilitation",
-    ],
-  },
-  {
-    title: "Communications & Marketing",
-    skills: [
-      "Public Relations",
-      "Brand Strategy",
-      "Social Media Marketing",
-      "Professional Writing",
-      "Campaign Development",
-    ],
-  },
-  {
-    title: "Creative",
-    skills: [
-      "Graphic Design",
-      "Branding",
-      "Logo Design",
-      "Apparel Design",
-      "Photography",
-      "Layout Design",
-    ],
-  },
-  {
-    title: "Software",
-    skills: [
-      "Adobe Illustrator",
-      "Adobe Photoshop",
-      "Adobe Lightroom",
-      "Canva",
-      "Microsoft 365",
-      "Social Media Analytics",
-    ],
-  },
+export const software = [
+  "Adobe Illustrator",
+  "Photoshop",
+  "Lightroom",
+  "Canva",
+  "Microsoft Excel",
+  "Word",
+  "PowerPoint",
+  "Outlook",
+  "Codex",
 ];
 
-export const coreCompetencies = [
-  "Community Association Management",
-  "Board & Homeowner Relations",
-  "Vendor & Contract Coordination",
-  "Budget Support",
-  "Project Management",
-  "Public Relations",
-  "Brand Strategy",
-  "Graphic Design",
-  "Social Media Marketing",
-];
-
-export interface ProjectLink {
-  label: string;
-  url: string;
+export interface ProjectImage {
+  src: string;
+  alt: string;
+  caption?: string;
 }
 
 export interface Project {
   slug: string;
   title: string;
-  category: string[];
+  category: string;
   role: string;
-  status?: string;
   summary: string;
-  overview: string;
-  challenge?: string;
-  process: string[];
-  solution?: string;
-  deliverables: string[];
-  results?: string;
-  featured: boolean;
-  note?: string;
-  heroImage?: string;
-  gallery?: string[];
-  links?: ProjectLink[];
-  logoShowcase?: { src: string; name: string }[];
-  wordmark?: string;
-  comingSoonGallery?: boolean;
+  cover: ProjectImage;
+  story: { title: string; text: string };
+  gallery?: ProjectImage[];
+  links?: { label: string; url: string }[];
 }
+
+export const uniforms = [
+  {
+    src: "/designs/mountain-view-bruins-rugby-kit.webp",
+    alt: "Maroon and gold rugby jersey with black shorts, front and back",
+    caption: "Mountain View Bruins",
+  },
+  {
+    src: "/designs/utah-mountain-rugby-kit.webp",
+    alt: "Purple Utah Little Rugby kit with a sunset over the mountains",
+    caption: "Utah Little Rugby",
+  },
+  {
+    src: "/designs/westlake-barbarians-rugby-kit.webp",
+    alt: "Black Westlake Barbarians uniform with a patterned jersey and shorts",
+    caption: "Westlake Barbarians",
+  },
+  {
+    src: "/designs/drift-volleyball-jersey-sleeves.webp",
+    alt: "Coral Drift Volleyball jersey and matching arm sleeves",
+    caption: "Drift Volleyball",
+  },
+];
 
 // Ordered strongest → weakest (composition, color, technical quality).
 export const photography = [
@@ -256,176 +158,129 @@ export const projects: Project[] = [
   {
     slug: "makaia-sportswear",
     title: "Makaia Sportswear",
-    category: ["Branding", "Apparel Design", "Product Design"],
-    role: "Founder",
+    category: "Uniform design",
+    role: "Founder and designer",
     summary:
-      "My own sportswear company. We make custom jerseys and athletic apparel for schools, clubs, and teams. I built the brand and I run the business.",
-    overview:
-      "Makaia Sportswear is my company. We make custom jerseys and athletic apparel for schools, clubs, and organizations. I designed the brand. I run the full business: design, sourcing, pricing, and customer service.",
-    challenge:
-      "Most custom apparel looks the same. Small teams and clubs often get generic designs, high order minimums, and high prices. Makaia Sportswear gives them a better option.",
-    process: [
-      "We talk about your team, your colors, and what you need",
-      "I design jersey concepts and apparel mockups for your review",
-      "You approve the design, the sizes, and the quantities",
-      "I send the order to my manufacturer and manage production",
-      "Your custom apparel is delivered to your door",
-    ],
-    solution:
-      "A sportswear brand with a strong identity and a personal, design-led customer experience. The client sees the design before we make the product.",
-    deliverables: [
-      "Brand identity",
-      "Logo design",
-      "Jersey concepts",
-      "Apparel mockups",
-      "Marketing materials",
-      "Sportswear branding",
-    ],
-    featured: true,
-    heroImage: "/assets/makaia-logo-bone.png",
-    comingSoonGallery: false,
+      "Uniform mockups for Mountain View rugby and other school and club teams.",
+    cover: uniforms[0],
+    story: {
+      title: "Designing a rugby kit",
+      text: "For Mountain View, I used wide gold stripes across the chest and sleeves. On the Utah Little Rugby jersey, the mountain outline wraps around the back, leaving room for the player’s number.",
+    },
+    gallery: uniforms,
     links: [
-      { label: "makaiasportswear.com", url: "https://makaiasportswear.com" },
+      { label: "About Makaia", url: "/business" },
+      { label: "Visit Makaia Sportswear", url: "https://makaiasportswear.com" },
     ],
   },
   {
     slug: "utah-rugby-league",
     title: "Utah Rugby League",
-    category: ["Branding", "Sports Marketing", "Social Media", "Photography"],
-    role: "Board Member & Marketing and Design Lead",
-    summary:
-      "I lead all brand and marketing work for a growing rugby league. This includes the logo, the club logos, social media, events, sponsor materials, and recruitment.",
-    overview:
-      "Utah Rugby League is growing the sport in Utah. I sit on the board and lead marketing and design. I direct the league's look and every public message, from game-day graphics to sponsor decks.",
-    challenge:
-      "Rugby league is new to Utah. The league needed a professional brand and steady content to attract players, sponsors, and fans. It had to be done with a small budget.",
-    process: [
-      "I designed the league logo and the logos for its clubs",
-      "I design social media graphics, campaigns, and event materials",
-      "I make sponsor materials that present the league well",
-      "I help with recruitment campaigns and schedule announcements",
-      "I shoot and edit photos at league events",
-    ],
-    solution:
-      "One brand system and a steady stream of content. It covers social media, events, sponsors, and recruitment. The league now looks as professional as it plays.",
-    deliverables: [
-      "Brand identity",
-      "League & club logo design",
-      "Social media graphics",
-      "Event marketing",
-      "Sponsor materials",
-      "Recruitment campaigns",
-      "Photography",
-      "Promotional materials",
-    ],
-    featured: true,
-    heroImage: "/assets/url-logo.png",
-    links: [
+    category: "Logo design",
+    role: "Board member and design lead",
+    summary: "I designed the league shield and three club badges.",
+    cover: { src: "/assets/url-logo.png", alt: "Utah Rugby League shield" },
+    story: {
+      title: "Club badges",
+      text: "A club badge has to fit on a jersey and still be easy to recognize in a small Instagram profile picture. I also use these marks on match announcements and in proposals for sponsors.",
+    },
+    gallery: [
       {
-        label: "@utahrugbyleague on Instagram",
-        url: "https://www.instagram.com/utahrugbyleague/",
+        src: "/assets/url-logo.png",
+        alt: "Utah Rugby League shield",
+        caption: "Utah Rugby League",
+      },
+      {
+        src: "/assets/raiders-logo.png",
+        alt: "Lehi Raiders badge",
+        caption: "Lehi Raiders",
+      },
+      {
+        src: "/assets/seagulls-logo.png",
+        alt: "Riverton Seagulls badge",
+        caption: "Riverton Seagulls",
+      },
+      {
+        src: "/assets/broncos-logo.png",
+        alt: "Broncos badge",
+        caption: "Broncos",
       },
     ],
-    logoShowcase: [
-      { src: "/assets/url-logo.png", name: "Utah Rugby League" },
-      { src: "/assets/raiders-logo.png", name: "Lehi Raiders" },
-      { src: "/assets/seagulls-logo.png", name: "Riverton Seagulls" },
-      { src: "/assets/broncos-logo.png", name: "Broncos" },
+    links: [
+      {
+        label: "League Instagram",
+        url: "https://www.instagram.com/utahrugbyleague/",
+      },
+      {
+        label: "My work on social media",
+        url: "/portfolio/social-media-campaigns",
+      },
     ],
   },
   {
     slug: "social-media-campaigns",
-    title: "Social Media Campaigns",
-    category: ["Social Media", "Graphic Design", "Sports Marketing"],
-    role: "Marketing and Design Lead",
+    title: "Rugby on Instagram",
+    category: "Social media",
+    role: "Marketing and design lead",
     summary:
-      "I run the social media for Utah Rugby League and the Lehi Raiders. You can see the live feeds on Instagram.",
-    overview:
-      "I run the social media accounts for Utah Rugby League and the Lehi Raiders. I plan the campaigns. I design the graphics. I post the content. I help both accounts grow.",
-    challenge:
-      "A growing league needs steady, on-brand content. It must fit around game schedules, events, and recruitment pushes.",
-    process: [
-      "Plan campaign themes around the season calendar",
-      "Design templates and one-off graphics",
-      "Post the content and check the analytics",
-    ],
-    solution:
-      "Content systems that keep both feeds active and on-brand. You can see the work live on Instagram.",
-    deliverables: [
-      "Campaign graphics",
-      "Content templates",
-      "Feed management",
-      "Analytics review",
-    ],
-    featured: true,
-    heroImage: "/assets/ig-dashboard.jpg",
+      "I plan posts and design graphics for Utah Rugby League and the Lehi Raiders.",
+    cover: {
+      src: "/assets/ig-lehiraiders.jpg",
+      alt: "Lehi Raiders Instagram posts",
+    },
+    story: {
+      title: "During the season",
+      text: "I plan posts around the match schedule. I design graphics for upcoming games and player recruitment, then check Instagram’s reports to see which posts reached the most people.",
+    },
     links: [
       {
-        label: "@utahrugbyleague on Instagram",
+        label: "@utahrugbyleague",
         url: "https://www.instagram.com/utahrugbyleague/",
       },
+      { label: "@lehiraiders", url: "https://www.instagram.com/lehiraiders/" },
+    ],
+    gallery: [
       {
-        label: "@lehiraiders on Instagram",
-        url: "https://www.instagram.com/lehiraiders/",
+        src: "/assets/ig-utahrugbyleague.jpg",
+        alt: "Utah Rugby League Instagram feed",
+        caption: "Utah Rugby League",
+      },
+      {
+        src: "/assets/ig-lehiraiders.jpg",
+        alt: "Lehi Raiders Instagram feed",
+        caption: "Lehi Raiders",
+      },
+      {
+        src: "/assets/ig-dashboard.jpg",
+        alt: "Instagram account activity over 30 days",
+        caption: "Instagram activity",
       },
     ],
-    gallery: ["/assets/ig-utahrugbyleague.jpg", "/assets/ig-lehiraiders.jpg"],
   },
   {
     slug: "photography",
-    title: "Photography",
-    category: ["Photography"],
-    role: "Photographer (hobby & event work)",
+    title: "Family and event photography",
+    category: "Photography",
+    role: "Photographer",
     summary:
-      "Personal and event photography. It is a creative outlet and a growing portfolio. I shoot and edit in Lightroom.",
-    overview:
-      "Photography is a hobby and part of my creative toolkit. I shoot events and personal work. I edit in Adobe Lightroom. This page shows some of my recent photos.",
-    process: [
-      "Shoot on location at events and sessions",
-      "Select and edit the best shots in Adobe Lightroom",
-      "Deliver galleries for personal and organizational use",
-    ],
-    deliverables: [
-      "Event photography",
-      "Personal photography",
-      "Lightroom editing",
-    ],
-    featured: false,
-    heroImage: "/assets/child-pond.jpg",
-    gallery: photography.map((p) => p.src),
-  },
-];
-
-export const ventures = [
-  {
-    name: "Makaia Sportswear",
-    role: "Founder",
-    dates: "Aug 2025 – Present",
-    status: "Active",
-    description:
-      "A custom sportswear company. We make custom jerseys and athletic apparel for schools, clubs, and organizations. I develop the brand, the products, the pricing, and the sales process. I also manage designs and production with our manufacturers.",
-    tags: ["Apparel", "Branding", "E-commerce", "Product Development"],
-    slug: "makaia-sportswear",
-    url: "https://makaiasportswear.com" as string | null,
-    urlNote: null as string | null,
+      "The gallery includes a fire dance and family portraits at sunset.",
+    cover: {
+      src: "/photos/DSC03951-960.webp",
+      alt: "A mother lifting her baby in the evening sun",
+    },
+    story: {
+      title: "Autumn light",
+      text: "I shot these portraits late in the day, with the sun behind the kids. You can see it catching the edges of their hair.",
+    },
+    links: [{ label: "See all my photographs", url: "/photography" }],
   },
 ];
 
 export const contactReasons = [
-  "Employment opportunity",
-  "Freelance work",
-  "Graphic design project",
-  "Sportswear / Makaia inquiry",
+  "Team uniforms or apparel",
+  "Design or photography",
+  "Software or AI project",
+  "Job opportunity",
   "Partnership",
-  "Networking",
-];
-
-export const journalTopics = [
-  "Communications",
-  "Community management",
-  "Graphic design",
-  "Branding",
-  "Entrepreneurship",
-  "Software",
-  "Sports marketing",
+  "Something else",
 ];

@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { person } from "@/data/content";
-import { pageMeta } from "@/data/seo";
 const nav = [
-  ["/", "Home"],
-  ["/ai-technology", "AI & Technology"],
+  ["/portfolio", "Work"],
   ["/business", "Business"],
+  ["/ai-technology", "AI & Technology"],
   ["/design", "Design"],
   ["/photography", "Photography"],
   ["/about", "About"],
@@ -15,30 +14,7 @@ export default function Layout() {
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const { pathname } = useLocation();
-  useEffect(() => {
-    setOpen(false);
-    window.scrollTo(0, 0);
-    const m = pageMeta(pathname);
-    document.title = m.title;
-    document
-      .querySelector('meta[name="description"]')
-      ?.setAttribute("content", m.description);
-    document
-      .querySelector('link[rel="canonical"]')
-      ?.setAttribute(
-        "href",
-        `https://samlaulusa.info${pathname === "/" ? "" : pathname}`,
-      );
-    for (const key of ["title", "description", "url"])
-      document
-        .querySelector(`meta[property="og:${key}"]`)
-        ?.setAttribute(
-          "content",
-          key === "url"
-            ? `https://samlaulusa.info${pathname}`
-            : m[key as "title" | "description"],
-        );
-  }, [pathname]);
+  useEffect(() => setOpen(false), [pathname]);
   return (
     <>
       <a className="skip-link" href="#main">
@@ -46,7 +22,12 @@ export default function Layout() {
       </a>
       <header className="site-header no-print">
         <div className="container-x header-inner">
-          <Link className="wordmark" to="/">
+          <Link
+            className="wordmark"
+            to="/"
+            aria-label="Sam Laulusa home"
+            onClick={() => setOpen(false)}
+          >
             Sam Laulusa<span>.</span>
           </Link>
           <button
@@ -54,6 +35,9 @@ export default function Layout() {
             className="menu-toggle"
             aria-expanded={open}
             aria-controls="primary-nav"
+            onKeyDown={(e) => {
+              if (e.key === "Escape") setOpen(false);
+            }}
             onClick={() => setOpen(!open)}
           >
             {open ? "Close" : "Menu"}
@@ -70,7 +54,7 @@ export default function Layout() {
             }}
           >
             {nav.map(([to, label]) => (
-              <NavLink key={to} to={to} end>
+              <NavLink key={to} to={to} onClick={() => setOpen(false)}>
                 {label}
               </NavLink>
             ))}
@@ -82,9 +66,8 @@ export default function Layout() {
       </main>
       <footer className="site-footer no-print container-x">
         <div>
-          <p className="eyebrow">Have something in mind?</p>
           <Link to="/contact" className="footer-title">
-            Let's make it happen.
+            Contact Sam
           </Link>
           <a href={`mailto:${person.email}`}>{person.email}</a>
         </div>
@@ -94,11 +77,11 @@ export default function Layout() {
               {s.label}
             </a>
           ))}
-          <Link to="/experience">Experience</Link>
+          <Link to="/experience">Work history</Link>
           <Link to="/resume">Résumé</Link>
         </div>
         <p className="footer-credit">
-          © {new Date().getFullYear()} Sam Laulusa · Stafford, Virginia
+          © {new Date().getFullYear()} {person.name} · {person.location}
         </p>
       </footer>
     </>

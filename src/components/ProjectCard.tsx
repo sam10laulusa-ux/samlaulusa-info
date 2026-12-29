@@ -1,0 +1,76 @@
+import { Link } from "react-router";
+import { ArrowUpRight } from "lucide-react";
+import { aiProjects } from "@/data/ai";
+import { projects, uniforms, type ProjectImage } from "@/data/content";
+import { PassingField } from "./PassingChart";
+
+interface WorkItem {
+  slug: string;
+  title: string;
+  category: string;
+  summary: string;
+  url: string;
+  cover?: ProjectImage;
+}
+
+function design(slug: string) {
+  const project = projects.find((p) => p.slug === slug)!;
+  return { ...project, url: `/portfolio/${slug}` };
+}
+
+function software(slug: string, cover?: ProjectImage) {
+  const project = aiProjects.find((p) => p.slug === slug)!;
+  return { ...project, cover, url: `/ai-technology/${slug}` };
+}
+
+export const work = {
+  makaia: design("makaia-sportswear"),
+  gridiron: {
+    ...software("gridiron"),
+    category: "Football stats demo",
+    summary:
+      "Pick a pass to see how far the ball traveled and what happened after the catch.",
+  },
+  league: design("utah-rugby-league"),
+  crm: software("makaia-crm", {
+    src: "/assets/makaia-logo-bone.png",
+    alt: "Makaia logo",
+  }),
+  stores: software("makaia-commerce", uniforms[3]),
+  social: design("social-media-campaigns"),
+  photos: { ...design("photography"), category: "Lightroom" },
+};
+
+export function ProjectCard({
+  project,
+  featured = false,
+  heading = "h2",
+}: {
+  project: WorkItem;
+  featured?: boolean;
+  heading?: "h2" | "h3";
+}) {
+  const { url, title, summary, category, cover, slug } = project;
+  const Heading = heading;
+  return (
+    <Link
+      className={featured ? "featured-project" : "project-row"}
+      to={url}
+      aria-label={slug === "gridiron" ? "Gridiron football stats demo" : title}
+    >
+      <div className={`project-cover cover-${slug}`}>
+        {slug === "gridiron" ? (
+          <PassingField />
+        ) : (
+          cover && <img src={cover.src} alt={cover.alt} loading="lazy" />
+        )}
+      </div>
+      <div className="project-copy">
+        <p className="project-category">{category}</p>
+        <Heading>{title}</Heading>
+        <p>{summary}</p>
+      </div>
+      <ArrowUpRight className="project-arrow" size={23} aria-hidden="true" />
+    </Link>
+  );
+}

@@ -13,12 +13,14 @@ npm run lint
 node scripts/validate-build.mjs
 ```
 
-The build restores original encoded assets, builds the application and prerenders 18 routes. Responsive new photographs are committed in `public/photos`.
+The build restores original encoded assets, builds the application and prerenders 19 routes. Responsive new photographs are committed in `public/photos`.
 
 ## Content
 
 - Biography, experience and original projects: `src/data/content.ts`
-- AI case studies: `src/data/ai.ts`
+- Software projects in `src/data/ai.ts` and portfolio links in `src/components/ProjectCard.tsx`
+- Gridiron’s 20 fictional plays in `src/data/gridiron-demo.ts` and the interactive passing chart in `src/components/PassingChart.tsx`
+- Uniform mockups from Makaia’s public portfolio in `public/designs`
 - Featured photographs, order, captions and alternative text: `src/data/photography.ts`
 - Search metadata and prerendered routes: `src/data/seo.ts`
 

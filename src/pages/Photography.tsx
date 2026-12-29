@@ -35,7 +35,7 @@ export default function Photography() {
           origin.current = e.currentTarget;
           setActive(i);
         }}
-        aria-label={`View photograph: ${p.caption}`}
+        aria-label={`View photograph: ${p.alt}`}
       >
         <img
           {...imageSizes[p.src as keyof typeof imageSizes]}
@@ -57,28 +57,22 @@ export default function Photography() {
   return (
     <div className="container-x page-shell">
       <header className="page-intro photography-intro">
-        <p className="eyebrow">Photography by Sam Laulusa</p>
-        <h1>
-          The moments
-          <br />
-          <span>in between.</span>
-        </h1>
+        <h1>Photography</h1>
         <p>
-          People, light and the little things. A collection of personal and
-          event photography, seen through my lens and edited in Lightroom.
+          I shoot family portraits and events, then edit the photos in
+          Lightroom.
         </p>
       </header>
       <section aria-labelledby="featured-photos">
         <div className="section-heading">
-          <h2 id="featured-photos">Featured photography</h2>
-          <span>Recent selections</span>
+          <h2 id="featured-photos">Recent photos</h2>
+          <span>Select a photo to see it full screen.</span>
         </div>
         <div className="photo-editorial">{featuredPhotos.map(photo)}</div>
       </section>
       <section className="section-space" aria-labelledby="archive-photos">
         <div className="section-heading">
-          <h2 id="archive-photos">From the archive</h2>
-          <span>Personal work & everyday observations</span>
+          <h2 id="archive-photos">Archive</h2>
         </div>
         <div className="photo-archive">
           {archivePhotos.map((p, i) => photo(p, i + featuredPhotos.length))}
@@ -87,7 +81,7 @@ export default function Photography() {
       <dialog
         ref={dialog}
         className="photo-dialog"
-        aria-label="Full-screen photograph viewer"
+        aria-label="Photo viewer"
         onCancel={(e) => {
           e.preventDefault();
           close();
@@ -118,7 +112,7 @@ export default function Photography() {
       >
         <div className="viewer-toolbar">
           <span aria-live="polite">
-            {active !== null ? `${active + 1} / ${photos.length}` : ""}
+            {active !== null ? `${active + 1} of ${photos.length}` : ""}
           </span>
           <button onClick={close} autoFocus>
             Close

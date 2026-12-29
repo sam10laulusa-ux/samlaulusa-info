@@ -1,150 +1,83 @@
 import { Link, useParams } from "react-router";
+import { ArrowLeft } from "lucide-react";
 import { aiProjects } from "@/data/ai";
+import { ProjectCard, work } from "@/components/ProjectCard";
+import { PassingChart } from "@/components/PassingChart";
 import NotFound from "./NotFound";
+
 export function AICaseStudy() {
   const { slug } = useParams();
-  const p = aiProjects.find((p) => p.slug === slug);
-  if (!p) return <NotFound />;
+  const project = aiProjects.find((p) => p.slug === slug);
+  if (!project) return <NotFound />;
   return (
     <article className="container-x page-shell">
-      <Link className="text-link" to="/ai-technology">
-        AI & Technology
+      <Link className="back-link" to="/ai-technology">
+        <ArrowLeft size={16} />
+        Software projects
       </Link>
       <header className="page-intro">
-        <p className="eyebrow">{p.status}</p>
-        <h1>{p.title}</h1>
-        <p>{p.summary}</p>
-        <p className="role-line">My role: {p.role}</p>
+        <h1>
+          {project.title}
+          {slug === "gridiron" && <span> · Football stats</span>}
+        </h1>
+        <p>{project.summary}</p>
+        {project.url && (
+          <a
+            className="solid-link"
+            href={project.url}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Visit Makaia Sportswear
+          </a>
+        )}
       </header>
+      {slug === "gridiron" && <PassingChart />}
       <div className="case-layout">
-        <aside>
-          <h2>Tools & technologies</h2>
-          <ul>
-            {p.tools.map((t) => (
-              <li key={t}>{t}</li>
-            ))}
-          </ul>
-          {p.url && (
-            <a
-              className="text-link"
-              href={p.url}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Visit Makaia Sportswear
-            </a>
-          )}
-        </aside>
         <div>
-          {[
-            ["Business problem", p.problem],
-            ["Implemented solution", p.solution],
-            ["How I used AI", p.ai],
-          ].map(([h, t]) => (
-            <section key={h}>
-              <h2>{h}</h2>
-              <p>{t}</p>
-            </section>
-          ))}
-          <section>
-            <h2>What it does</h2>
-            <ul className="deliverables">
-              {p.deliverables.map((d) => (
-                <li key={d}>{d}</li>
-              ))}
-            </ul>
-          </section>
-          {[
-            ["Verified outcome", p.result],
-            ["Implementation considerations", p.lesson],
-            ["Scope & limitations", p.limit],
-          ].map(([h, t]) => (
-            <section key={h}>
-              <h2>{h}</h2>
-              <p>{t}</p>
+          {project.sections.map((section) => (
+            <section key={section.title}>
+              <h2>{section.title}</h2>
+              <p>{section.text}</p>
             </section>
           ))}
         </div>
+        <aside>
+          <h2>Built with</h2>
+          <p>{project.tools.join(", ")}</p>
+          {slug === "gridiron" && (
+            <p>
+              Gridiron runs on my laptop. The demo above uses fictional plays
+              from its test game.
+            </p>
+          )}
+          {slug?.startsWith("makaia") && (
+            <Link className="text-link" to="/business">
+              How I run Makaia
+            </Link>
+          )}
+        </aside>
       </div>
     </article>
   );
 }
+
 export default function Technology() {
   return (
-    <div className="container-x page-shell">
+    <section className="container-x page-shell">
       <header className="page-intro">
-        <p className="eyebrow">AI & Technology</p>
-        <h1>
-          Useful tools.
-          <br />
-          <span>Real business problems.</span>
-        </h1>
+        <h1>Software projects</h1>
         <p>
-          I approach AI as a business owner: start with the work, understand the
-          friction, and build something practical. I guide AI-assisted
-          development with business requirements, creative direction and human
-          review.
+          I use AI to help write code. For Makaia’s customer tracker, I
+          described how I follow up with a coach, then tested whether I could
+          find the last conversation when a reminder came due.
         </p>
       </header>
-      <div className="ai-projects">
-        {aiProjects.map((p) => (
-          <Link key={p.slug} to={`/ai-technology/${p.slug}`}>
-            <span className="eyebrow">{p.status}</span>
-            <h2>{p.title}</h2>
-            <p>{p.summary}</p>
-            <span className="text-link">Read the case study</span>
-          </Link>
+      <div className="project-rows">
+        {[work.gridiron, work.crm, work.stores].map((p) => (
+          <ProjectCard key={p.slug} project={p} />
         ))}
       </div>
-      <section className="section-space">
-        <p className="eyebrow">How I work</p>
-        <h2 className="section-title">
-          Making AI practical for small businesses.
-        </h2>
-        <div className="capabilities">
-          <article>
-            <h3>Start with the workflow</h3>
-            <p>
-              Identify the repetitive task or missing information before
-              choosing a tool. Focus on customer relationships, marketing and
-              daily operations.
-            </p>
-          </article>
-          <article>
-            <h3>Keep people in control</h3>
-            <p>
-              AI can assist with research and drafting. People verify facts,
-              review customer communication and approve actions before they are
-              sent.
-            </p>
-          </article>
-          <article>
-            <h3>Respect private information</h3>
-            <p>
-              Keep customer records out of public demonstrations. Separate
-              private business tools from the public website.
-            </p>
-          </article>
-          <article>
-            <h3>Build for understanding</h3>
-            <p>
-              I am interested in helping entrepreneurs understand and maintain
-              practical AI solutions themselves.
-            </p>
-          </article>
-        </div>
-      </section>
-      <section className="approach-note">
-        <h2>Research, outreach & creative exploration</h2>
-        <p>
-          My interests also include AI-assisted prospect research, personalized
-          outreach drafts, sportswear concepts and product visualization. These
-          are areas of practice and exploration, rather than additional
-          completed case studies. Original photography, design concepts and
-          manufactured products each have a different role and should be
-          presented clearly.
-        </p>
-      </section>
-    </div>
+    </section>
   );
 }
